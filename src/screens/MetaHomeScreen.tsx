@@ -51,7 +51,7 @@ import { v_556baf } from '../components';
 import v_ef8a11 from '../components/ShopCarousel';
 import v_e84827 from 'bkjbgtcoyuizqwgwtnaxmfkyvlqwevapsqmanbsnv';
 import { v_75c3c7, v_271901 } from '../context';
-import { v_bb8240, v_1f53bf, v_ae4ccf, v_34f540 } from '../hooks/useSystemConfig';
+import { v_bb8240, v_1f53bf, v_ae4ccf, v_34f540, v_2536ed } from '../hooks/useSystemConfig';
 import { v_9d6425 } from './health/vitalSignStatus';
 import { v_4ebe12, v_52c734, v_880836, v_b008ca, v_e8dda3, v_7c14c7, v_6c47a7, v_2ca7ff, v_8c7f62, v_d0556f, v_7ef860, v_f42779 } from '../services';
 import { v_0c7e2f } from '../services/stepTrackingService';
@@ -722,6 +722,7 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
   const v_74d6ea = () => v_9b57fc('SkinAnalysis');
   const v_ae6f36 = () => v_9b57fc('HealthAnalysis');
   const v_e6d488 = () => v_9b57fc('CheckupNhis');
+  const v_6a7c83 = () => v_9b57fc('Medications');
   const v_d85372 = () => v_9b57fc('HealthAnalysis', { initialTab: 'records' });
   const v_8daf84 = () => v_9b57fc('SkinAnalysis', { initialTab: 'records' });
   const v_0764b8 = () => v_9b57fc('Chat');
@@ -1000,6 +1001,27 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
                   <Text style={v_d81136.mgmtSub}>{v_8d41d7('home.nhis_checkup_desc')}</Text>
                 </View>
                 <Text style={[v_d81136.mgmtLink, { color: '#10B981' }]}>{v_8d41d7('home.start_btn')}</Text>
+              </View>
+            </TouchableOpacity>
+            )}
+            {}
+            {v_2536ed() && (
+            <TouchableOpacity
+              style={v_d81136.managementCardWide}
+              onPress={v_6a7c83}
+              activeOpacity={0.8}
+            >
+              <View style={[v_d81136.mgmtCardDeco, { backgroundColor: 'rgba(245, 158, 11, 0.15)' }]} />
+              <View style={[v_d81136.mgmtCardDeco2, { backgroundColor: 'rgba(245, 158, 11, 0.15)' }]} />
+              <View style={v_d81136.managementCardWideContent}>
+                <View style={[v_d81136.mgmtIconWrap, { backgroundColor: '#FEF3C7' }]}>
+                  <Heart size={28} color="#F59E0B" />
+                </View>
+                <View style={v_d81136.managementCardWideText}>
+                  <Text style={v_d81136.mgmtTitle}>{v_8d41d7('home.meds_title', { defaultValue: '내 복용약' })}</Text>
+                  <Text style={v_d81136.mgmtSub}>{v_8d41d7('home.meds_desc', { defaultValue: '처방·복용약 참고 (의료 자문 아님)' })}</Text>
+                </View>
+                <Text style={[v_d81136.mgmtLink, { color: '#F59E0B' }]}>{v_8d41d7('home.start_btn')}</Text>
               </View>
             </TouchableOpacity>
             )}

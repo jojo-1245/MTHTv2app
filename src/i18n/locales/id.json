@@ -2174,7 +2174,12 @@
     "detail_a11y": "Lihat detail produk {{name}}",
     "list_loading": "Memuat suplemen rekomendasi",
     "list_failed": "Gagal memuat suplemen rekomendasi",
-    "list_empty": "Tidak ada suplemen untuk hasil ini"
+    "list_empty": "Tidak ada suplemen untuk hasil ini",
+    "ix_taboo": "Risiko interaksi obat",
+    "ix_caution": "Peringatan konsumsi",
+    "ix_unconfirmed": "Interaksi belum dikonfirmasi",
+    "crosscheck_hint": "Berdasarkan obat Anda dan peringatan keamanan pangan. Konsultasikan apoteker/dokter.",
+    "food_caution_label": "Peringatan konsumsi"
   },
   "walletV2Pin": {
     "title_enter": "Atur PIN perlindungan dompet",

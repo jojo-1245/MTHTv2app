@@ -35,6 +35,12 @@ function v_28895b(it: v_d74666, v_a56041): string {
   return `idx-${v_a56041}`;
 }
 
+function v_b12f26(v_7be0c6): string {
+  if (v_7be0c6 === 'taboo') return '병용 주의(금기)';
+  if (v_7be0c6 === 'caution') return '섭취 주의';
+  return '상호작용 미확인';
+}
+
 const RecommendedSupplementsScreen: v_a3453e.FC<Props> = () => {
   const { t: v_8d41d7 } = v_772971();
   const { goBack: v_c7ac57 } = v_a0daa8();
@@ -128,6 +134,9 @@ const RecommendedSupplementsScreen: v_a3453e.FC<Props> = () => {
           ) : (
             <>
               <Text style={v_d81136.hint}>{v_8d41d7('supplements.month_supply_hint')}</Text>
+              <Text style={v_d81136.crossHint}>
+                복용약·식품안전나라 기준 참고 표시입니다. 약사·의사와 상담하세요.
+              </Text>
               <FlatList
                 scrollEnabled={false}
                 data={v_4622b9}
@@ -138,6 +147,12 @@ const RecommendedSupplementsScreen: v_a3453e.FC<Props> = () => {
                   const v_587413 = !v_a98e33
                     ? true
                     : !!(v_8c0b26.shopItemId && v_1c5924.has(v_8c0b26.shopItemId));
+                  const v_7be0c6 = v_8c0b26.interactionGrade;
+                  const v_07a8b3 =
+                    v_7be0c6 === 'taboo' || v_7be0c6 === 'caution' || v_7be0c6 === 'unconfirmed';
+                  const v_71ee44 =
+                    !!v_8c0b26.foodCaution &&
+                    (v_8c0b26.foodGrade === 'caution' || v_8c0b26.foodGrade === 'ok' || v_7be0c6 === 'caution');
                   return (
                     <View style={[v_d81136.row, v_587413 && v_d81136.rowSelected]}>
                       <TouchableOpacity
@@ -175,6 +190,21 @@ const RecommendedSupplementsScreen: v_a3453e.FC<Props> = () => {
                             {!v_a98e33 ? (
                               <Text style={v_d81136.includedHint}>{v_8d41d7('supplements.included')}</Text>
                             ) : null}
+                            {v_07a8b3 && v_7be0c6 === 'taboo' ? (
+                              <Text style={[v_d81136.badge, v_d81136.badgeTaboo]}>
+                                {v_b12f26('taboo')}
+                              </Text>
+                            ) : null}
+                            {v_07a8b3 && v_7be0c6 === 'caution' ? (
+                              <Text style={[v_d81136.badge, v_d81136.badgeCaution]}>
+                                {v_b12f26('caution')}
+                              </Text>
+                            ) : null}
+                            {v_07a8b3 && v_7be0c6 === 'unconfirmed' ? (
+                              <Text style={[v_d81136.badge, v_d81136.badgeUnconfirmed]}>
+                                {v_b12f26('unconfirmed')}
+                              </Text>
+                            ) : null}
                           </View>
                           <Text style={v_d81136.name} numberOfLines={2}>
                             {v_8c0b26.productName}
@@ -182,6 +212,11 @@ const RecommendedSupplementsScreen: v_a3453e.FC<Props> = () => {
                           <Text style={v_d81136.reason} numberOfLines={3}>
                             {v_8c0b26.reason}
                           </Text>
+                          {v_71ee44 ? (
+                            <Text style={v_d81136.foodCaution} numberOfLines={4}>
+                              섭취 시 주의: {v_8c0b26.foodCaution}
+                            </Text>
+                          ) : null}
                           {v_8c0b26.price != null && v_8c0b26.price > 0 ? (
                             <Text style={v_d81136.price}>
                               {Number(v_8c0b26.price).toLocaleString('ko-KR')}
@@ -239,8 +274,29 @@ const v_d81136 = v_472849.create({
   hint: {
     fontSize: 12,
     color: v_1bfbd0.secondaryText,
-    marginBottom: 12,
+    marginBottom: 6,
     fontFamily: v_843035.regular,
+  },
+  crossHint: {
+    fontSize: 11,
+    color: '#6B7280',
+    marginBottom: 12,
+    lineHeight: 16,
+    fontFamily: v_843035.regular,
+  },
+  badgeTaboo: { backgroundColor: '#FEE2E2', color: '#B91C1C' },
+  badgeCaution: { backgroundColor: '#FFEDD5', color: '#C2410C' },
+  badgeUnconfirmed: { backgroundColor: '#F3F4F6', color: '#6B7280' },
+  foodCaution: {
+    fontSize: 11,
+    color: '#9A3412',
+    marginTop: 6,
+    lineHeight: 16,
+    backgroundColor: '#FFF7ED',
+    paddingHorizontal: 8,
+    paddingVertical: 6,
+    borderRadius: 6,
+    overflow: 'hidden',
   },
   row: {
     flexDirection: 'row',
