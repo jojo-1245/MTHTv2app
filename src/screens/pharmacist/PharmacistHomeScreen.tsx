@@ -3,7 +3,6 @@ import {
   v_39a996,
   v_9cabcb,
   v_cf9c33,
-  v_2d4718,
   v_e767d1,
   v_aa7413,
   v_326be8,
@@ -48,7 +47,6 @@ import {
   v_d91974,
 } from '../../utils/tabletLayout';
 import { v_e4a763 } from '../../utils/env';
-import { v_889fad } from '../../components/AlertHost';
 
 type Props = v_432191<v_8ad91b, 'PharmacistHome'>;
 
@@ -131,6 +129,10 @@ const PharmacistHomeScreen: v_a3453e.FC<Props> = ({ route: v_c7daf6, navigation:
   const [v_06aecf, v_f2985a] = v_5ab095('');
   const [v_7f5598, v_543a19] = v_5ab095(false);
 
+  const [v_0483ce, v_dd4013] = v_5ab095<v_443c12 | null>(null);
+  const [v_f6f2b6, v_d9ee47] = v_5ab095(false);
+  const [v_51f838, v_b9198c] = v_5ab095<string | null>(null);
+
   const v_8f155e = v_df9f57(
     () => `${v_e4a763().GATEWAY}/pages/appdownload`,
     []
@@ -169,6 +171,9 @@ const PharmacistHomeScreen: v_a3453e.FC<Props> = ({ route: v_c7daf6, navigation:
   const v_cea649 = v_de06a3(() => {
     v_63873e(false);
     v_f2985a('');
+    v_dd4013(null);
+    v_d9ee47(false);
+    v_b9198c(null);
   }, []);
 
   v_a3453e.useEffect(() => {
@@ -263,40 +268,40 @@ const PharmacistHomeScreen: v_a3453e.FC<Props> = ({ route: v_c7daf6, navigation:
 
   const v_35e0b9 = (visitor: v_443c12) => {
 
-    v_cea649();
-    const v_329b99 = () => {
-      v_889fad(
-        v_8d41d7('pharmacist.visitor_list.delete_visitor_title'),
-        v_8d41d7('pharmacist.visitor_list.delete_visitor_message', { name: v_e769c6.name }),
-        [
-          { text: v_8d41d7('common.cancel'), style: 'cancel' },
-          {
-            text: v_8d41d7('health_records.delete', '삭제'),
-            style: 'destructive',
-            onPress: async () => {
-              try {
-                await v_582387(v_e769c6.id);
-                if (v_3de945?.visitorId === v_e769c6.id) {
-                  v_9cf8a5();
-                  v_fd7d1f('form');
-                }
-                await v_a933e0();
-              } catch (v_9e86fd) {
-                v_f74c59(v_9e86fd instanceof Error ? v_9e86fd.message : v_8d41d7('pharmacist.visitor_list.delete_failed'));
-              }
-            },
-          },
-        ],
-      );
-    };
-    if (v_326be8.OS === 'ios') {
-      v_2d4718.runAfterInteractions(() => {
-        setTimeout(v_329b99, 320);
-      });
-    } else {
-      v_329b99();
-    }
+    v_dd4013(v_e769c6);
   };
+
+  const v_dba501 = v_de06a3(() => {
+    if (v_f6f2b6) return;
+    v_dd4013(null);
+  }, [v_f6f2b6]);
+
+  const v_7518e1 = v_de06a3(async () => {
+    const v_e769c6 = v_0483ce;
+    if (!v_e769c6 || v_f6f2b6) return;
+    v_d9ee47(true);
+    try {
+      await v_582387(v_e769c6.id);
+      v_dd4013(null);
+      if (v_3de945?.visitorId === v_e769c6.id) {
+        v_9cf8a5();
+        v_fd7d1f('form');
+      }
+      await v_a933e0();
+    } catch (v_9e86fd) {
+      v_dd4013(null);
+      v_b9198c(v_9e86fd instanceof Error ? v_9e86fd.message : v_8d41d7('pharmacist.visitor_list.delete_failed'));
+    } finally {
+      v_d9ee47(false);
+    }
+  }, [
+    v_0483ce,
+    v_f6f2b6,
+    v_3de945?.visitorId,
+    v_9cf8a5,
+    v_a933e0,
+    v_8d41d7,
+  ]);
 
   const v_4f034c = async (v_2b9e3b) => {
     const v_c99bd2 = (v_2b9e3b ?? v_aa596d).trim();
@@ -615,6 +620,68 @@ const PharmacistHomeScreen: v_a3453e.FC<Props> = ({ route: v_c7daf6, navigation:
             />
           )}
         </View>
+
+        {v_0483ce || v_51f838 ? (
+          <View style={v_d81136.panelConfirmRoot} pointerEvents="box-none">
+            <Pressable
+              style={v_d81136.panelConfirmBackdrop}
+              onPress={v_51f838 ? () => v_b9198c(null) : v_dba501}
+            />
+            <View style={v_d81136.panelConfirmCard}>
+              {v_51f838 ? (
+                <>
+                  <Text style={v_d81136.panelConfirmTitle}>{v_8d41d7('common.error')}</Text>
+                  <Text style={v_d81136.panelConfirmMessage}>{v_51f838}</Text>
+                  <TouchableOpacity
+                    style={v_d81136.panelConfirmPrimaryBtn}
+                    onPress={() => v_b9198c(null)}
+                    activeOpacity={0.85}
+                  >
+                    <Text style={v_d81136.panelConfirmPrimaryText}>{v_8d41d7('common.confirm')}</Text>
+                  </TouchableOpacity>
+                </>
+              ) : (
+                <>
+                  <Text style={v_d81136.panelConfirmTitle}>
+                    {v_8d41d7('pharmacist.visitor_list.delete_visitor_title')}
+                  </Text>
+                  <Text style={v_d81136.panelConfirmMessage}>
+                    {v_8d41d7('pharmacist.visitor_list.delete_visitor_message', {
+                      name: v_0483ce?.name ?? '',
+                    })}
+                  </Text>
+                  <View style={v_d81136.panelConfirmActions}>
+                    <TouchableOpacity
+                      style={v_d81136.panelConfirmCancelBtn}
+                      onPress={v_dba501}
+                      disabled={v_f6f2b6}
+                      activeOpacity={0.85}
+                    >
+                      <Text style={v_d81136.panelConfirmCancelText}>{v_8d41d7('common.cancel')}</Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      style={[
+                        v_d81136.panelConfirmDeleteBtn,
+                        v_f6f2b6 && v_d81136.panelConfirmBtnDisabled,
+                      ]}
+                      onPress={v_7518e1}
+                      disabled={v_f6f2b6}
+                      activeOpacity={0.85}
+                    >
+                      {v_f6f2b6 ? (
+                        <ActivityIndicator color={v_1bfbd0.white} />
+                      ) : (
+                        <Text style={v_d81136.panelConfirmDeleteText}>
+                          {v_8d41d7('health_records.delete', '삭제')}
+                        </Text>
+                      )}
+                    </TouchableOpacity>
+                  </View>
+                </>
+              )}
+            </View>
+          </View>
+        ) : null}
       </View>
     </Modal>
   );
@@ -1110,6 +1177,87 @@ const v_d81136 = v_472849.create({
   },
   panelListContent: {
     paddingBottom: v_af2c88(12, 16),
+  },
+  panelConfirmRoot: {
+    ...v_472849.absoluteFillObject,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: v_af2c88(24, 32),
+    zIndex: 20,
+  },
+  panelConfirmBackdrop: {
+    ...v_472849.absoluteFillObject,
+    backgroundColor: 'rgba(0,0,0,0.35)',
+  },
+  panelConfirmCard: {
+    width: '100%',
+    maxWidth: 360,
+    backgroundColor: v_1bfbd0.white,
+    borderRadius: v_af2c88(16, 18),
+    paddingHorizontal: v_af2c88(20, 22),
+    paddingTop: v_af2c88(20, 22),
+    paddingBottom: v_af2c88(16, 18),
+    gap: v_af2c88(12, 14),
+  },
+  panelConfirmTitle: {
+    fontFamily: v_843035.bold,
+    fontSize: v_af2c88(17, 18),
+    color: '#111111',
+    textAlign: 'center',
+  },
+  panelConfirmMessage: {
+    fontFamily: v_843035.regular,
+    fontSize: v_af2c88(14, 15),
+    color: '#6B7280',
+    textAlign: 'center',
+    lineHeight: v_af2c88(20, 22),
+  },
+  panelConfirmActions: {
+    flexDirection: 'row',
+    gap: 10,
+    marginTop: 4,
+  },
+  panelConfirmCancelBtn: {
+    flex: 1,
+    minHeight: 44,
+    borderRadius: 12,
+    backgroundColor: '#F3F4F6',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  panelConfirmCancelText: {
+    fontFamily: v_843035.semibold,
+    fontSize: v_af2c88(15, 16),
+    color: '#374151',
+  },
+  panelConfirmDeleteBtn: {
+    flex: 1,
+    minHeight: 44,
+    borderRadius: 12,
+    backgroundColor: '#EF4444',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  panelConfirmPrimaryBtn: {
+    minHeight: 44,
+    borderRadius: 12,
+    backgroundColor: '#615FFF',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 4,
+  },
+  panelConfirmPrimaryText: {
+    fontFamily: v_843035.semibold,
+    fontSize: v_af2c88(15, 16),
+    color: v_1bfbd0.white,
+  },
+  panelConfirmDeleteText: {
+    fontFamily: v_843035.semibold,
+    fontSize: v_af2c88(15, 16),
+    color: v_1bfbd0.white,
+  },
+  panelConfirmBtnDisabled: {
+    opacity: 0.7,
   },
   viewAllBtn: {
     flexDirection: 'row',
