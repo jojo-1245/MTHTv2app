@@ -3,6 +3,7 @@ import {
   v_39a996,
   v_9cabcb,
   v_cf9c33,
+  v_2d4718,
   v_e767d1,
   v_aa7413,
   v_326be8,
@@ -261,29 +262,40 @@ const PharmacistHomeScreen: v_a3453e.FC<Props> = ({ route: v_c7daf6, navigation:
   };
 
   const v_35e0b9 = (visitor: v_443c12) => {
-    v_889fad(
-      v_8d41d7('pharmacist.visitor_list.delete_visitor_title'),
-      v_8d41d7('pharmacist.visitor_list.delete_visitor_message', { name: v_e769c6.name }),
-      [
-        { text: v_8d41d7('common.cancel'), style: 'cancel' },
-        {
-          text: v_8d41d7('health_records.delete', '삭제'),
-          style: 'destructive',
-          onPress: async () => {
-            try {
-              await v_582387(v_e769c6.id);
-              if (v_3de945?.visitorId === v_e769c6.id) {
-                v_9cf8a5();
-                v_fd7d1f('form');
+
+    v_cea649();
+    const v_329b99 = () => {
+      v_889fad(
+        v_8d41d7('pharmacist.visitor_list.delete_visitor_title'),
+        v_8d41d7('pharmacist.visitor_list.delete_visitor_message', { name: v_e769c6.name }),
+        [
+          { text: v_8d41d7('common.cancel'), style: 'cancel' },
+          {
+            text: v_8d41d7('health_records.delete', '삭제'),
+            style: 'destructive',
+            onPress: async () => {
+              try {
+                await v_582387(v_e769c6.id);
+                if (v_3de945?.visitorId === v_e769c6.id) {
+                  v_9cf8a5();
+                  v_fd7d1f('form');
+                }
+                await v_a933e0();
+              } catch (v_9e86fd) {
+                v_f74c59(v_9e86fd instanceof Error ? v_9e86fd.message : v_8d41d7('pharmacist.visitor_list.delete_failed'));
               }
-              await v_a933e0();
-            } catch (v_9e86fd) {
-              v_f74c59(v_9e86fd instanceof Error ? v_9e86fd.message : v_8d41d7('pharmacist.visitor_list.delete_failed'));
-            }
+            },
           },
-        },
-      ]
-    );
+        ],
+      );
+    };
+    if (v_326be8.OS === 'ios') {
+      v_2d4718.runAfterInteractions(() => {
+        setTimeout(v_329b99, 320);
+      });
+    } else {
+      v_329b99();
+    }
   };
 
   const v_4f034c = async (v_2b9e3b) => {
