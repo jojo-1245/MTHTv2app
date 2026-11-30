@@ -183,6 +183,8 @@ const ChatScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d, route: v_c7daf6 
 
   const v_4c906f = v_e662ae<{ health?: string; skin?: string }>({});
   const v_54e8a1 = v_e662ae(false);
+  const v_a4cc24 = v_e662ae<(text: string) => Promise<void>>(async () => {});
+  const v_551fbf = v_e662ae<string | null>(null);
 
   v_c4deb2(() => {
     const v_24baff = v_c7daf6.params;
@@ -197,7 +199,9 @@ const ChatScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d, route: v_c7daf6 
 
     const v_2453ad = v_24baff.initialHealthInfo?.id ?? v_e7b2f2;
     const v_0c2f9b = v_c86f08.find((v_779914) => v_779914.id === v_2453ad) || v_c86f08[0];
-    const v_f08a5e = v_24baff.initialHealthInfo?.name ?? v_0c2f9b.name;
+
+    const v_f08a5e =
+      v_24baff.initialHealthInfo?.name ?? v_0c2f9b?.name ?? v_8d41d7('chat.account_default');
 
     const v_dce528 =
       (v_24baff.attachedHealthSummary && v_24baff.attachedHealthSummary !== v_4c906f.current.health) ||
@@ -832,6 +836,52 @@ const ChatScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d, route: v_c7daf6 
       v_41d55d(v_ba2215 => v_ba2215.map(v_35f85c => v_35f85c.id === v_4e9c48 ? { ...v_35f85c, text: 'API 호출 중 오류가 발생했습니다.', isLoading: false } : v_35f85c));
     }
   };
+
+  v_a4cc24.current = v_0892d2;
+
+  v_c4deb2(() => {
+    const v_9b6134 = v_c7daf6.params?.initialSearchText?.trim() || '';
+    const v_96262f = v_c7daf6.params?.autoSendInitial === true;
+    const v_b24339 = v_96262f && v_9b6134 ? v_9b6134 : '';
+    if (!v_b24339) return;
+    if (v_551fbf.current === v_b24339) return;
+
+    v_f32824(v_9b6134);
+    let v_2008a4 = false;
+
+    const v_cb36b1 = setTimeout(() => {
+      void (async () => {
+        if (v_2008a4) return;
+        v_551fbf.current = v_b24339;
+        try {
+          const v_5f7d15 = await v_2d6571('chat');
+          if (v_2008a4) return;
+          if (!v_5f7d15) {
+            v_463188.current = () => {
+              void v_a4cc24.current(v_9b6134);
+            };
+            v_030cac(true);
+          } else {
+            await v_a4cc24.current(v_9b6134);
+          }
+        } catch (v_9e86fd) {
+          console.log('[Chat] autoSendInitial failed', v_9e86fd);
+        } finally {
+          if (!v_2008a4) {
+            v_c65f5d.setParams({
+              autoSendInitial: false,
+              initialSearchText: undefined,
+            });
+          }
+        }
+      })();
+    }, 700);
+
+    return () => {
+      v_2008a4 = true;
+      clearTimeout(v_cb36b1);
+    };
+  }, [v_c7daf6.params?.autoSendInitial, v_c7daf6.params?.initialSearchText, v_c65f5d]);
 
   const v_4f73b9 = (v_01bee9) => {
     v_889fad(v_8d41d7('chat.view_product'), `${v_01bee9.name}`);

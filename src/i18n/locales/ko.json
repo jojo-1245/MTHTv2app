@@ -3378,7 +3378,12 @@
         "detail_a11y": "{{name}} 제품소개 보기",
         "list_loading": "추천 건기식을 불러오는 중입니다",
         "list_failed": "추천 건기식을 불러오지 못했습니다",
-        "list_empty": "이 측정 결과로 추천할 건기식이 없습니다"
+        "list_empty": "이 측정 결과로 추천할 건기식이 없습니다",
+        "ix_taboo": "병용 주의(금기)",
+        "ix_caution": "섭취 주의",
+        "ix_unconfirmed": "상호작용 미확인",
+        "crosscheck_hint": "복용약·식품안전나라 기준 참고 표시입니다. 약사·의사와 상담하세요.",
+        "food_caution_label": "섭취 시 주의"
     },
     "walletV2Pin": {
         "title_enter": "지갑 보호 PIN 설정",

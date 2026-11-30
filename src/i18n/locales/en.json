@@ -2357,7 +2357,12 @@
     "detail_a11y": "View product details for {{name}}",
     "list_loading": "Loading recommended supplements",
     "list_failed": "Couldn't load recommended supplements",
-    "list_empty": "No supplements match this result"
+    "list_empty": "No supplements match this result",
+    "ix_taboo": "Drug interaction risk",
+    "ix_caution": "Intake caution",
+    "ix_unconfirmed": "Interaction unconfirmed",
+    "crosscheck_hint": "Based on your meds and food-safety cautions. Ask a pharmacist or doctor.",
+    "food_caution_label": "Intake caution"
   },
   "walletV2Pin": {
     "title_enter": "Set wallet protection PIN",

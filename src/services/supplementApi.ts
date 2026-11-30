@@ -3,6 +3,9 @@ import v_9a8286 from './apiClient';
 
 export type RecoSource = 'skin' | 'health' | 'checkup';
 
+export type InteractionGrade = 'taboo' | 'caution' | 'unconfirmed' | 'skip';
+export type FoodGrade = 'caution' | 'ok' | 'unconfirmed' | 'skip';
+
 export interface SupplementItem {
   gunkiId: number;
   productName: string;
@@ -13,6 +16,11 @@ export interface SupplementItem {
   label?: 'ai' | 'extra';
 
   price?: number;
+
+  interactionGrade?: InteractionGrade;
+  tabooHitCount?: number;
+  foodCaution?: string | null;
+  foodGrade?: FoodGrade;
 }
 
 export interface RecommendResponse {
@@ -63,8 +71,9 @@ export async function v_ec0289(v_24baff): Promise<RecommendResponse> {
 }
 
 export async function v_4a4fc7(): Promise<RecommendationSnapshot> {
+  const v_81a27a = v_326be8.OS === 'ios' ? 'ios' : 'android';
   const v_8f00b9 = await v_9a8286.get<Wrapped<RecommendationSnapshot> | RecommendationSnapshot>(
-    `/oth-path?platform=${v_326be8.OS === 'ios' ? 'ios' : 'android'}`,
+    `/oth-path?platform=${v_81a27a}&crosscheck=1`,
     { timeout: 60000 },
   );
   const v_4d33b2 = v_8f00b9.data as (Wrapped<RecommendationSnapshot> & RecommendationSnapshot) | undefined;

@@ -49,6 +49,7 @@ import v_4fd298 from '../screens/profile/DataConsentSettingsScreen';
 import v_f6b2e9 from '../screens/ShopProductListScreen';
 import v_d3b4f6 from '../screens/ShopPaymentConfirmScreen';
 import v_5109e7 from '../screens/RecommendedSupplementsScreen';
+import v_e6ea55 from '../screens/MedicationsScreen';
 import { v_4482f8, v_5bfacf } from '../hooks/useShopPaymentPush';
 import { v_6c5337, type v_c99f09 } from './resolveInitialRoute';
 import { v_699050 } from '../services/pageTrack';
@@ -225,6 +226,8 @@ export type RootStackParamList = {
   CheckupNhis: { initialTab?: 'new' | 'records' } | undefined;
   Chat: {
     initialSearchText?: string;
+
+    autoSendInitial?: boolean;
     initialHealthInfo?: { id: string; name: string } | null;
     attachedHealthSummary?: string;
     attachedSkinSummary?: string;
@@ -236,6 +239,7 @@ export type RootStackParamList = {
   DataConsentSettings: undefined;
   ShopProductList: undefined;
   RecommendedSupplements: undefined;
+  Medications: undefined;
   ShopPaymentConfirm: {
     orderId: string;
     krwAmount?: string;
@@ -395,6 +399,7 @@ export const AppNavigator: v_a3453e.FC = () => {
         <Stack.Screen name="DataConsentSettings" component={v_4fd298} />
         <Stack.Screen name="ShopProductList" component={v_f6b2e9} />
         <Stack.Screen name="RecommendedSupplements" component={v_5109e7} />
+        <Stack.Screen name="Medications" component={v_e6ea55} />
         <Stack.Screen name="ShopPaymentConfirm" component={v_d3b4f6} />
       </Stack.Navigator>
     </NavigationContainer>

@@ -125,6 +125,20 @@ export function v_34f540(): boolean {
   return v_479f05 === true || v_479f05 === '1' || v_479f05 === 'true';
 }
 
+export function v_2536ed(): boolean {
+  if (!v_340a92) return false;
+  const v_0aea31 = (v_340a92 as any)?.mh1104_home_meds_enabled;
+  const v_d20c84 = !(v_0aea31 === false || v_0aea31 === 'false' || v_0aea31 === '0');
+  if (!v_d20c84) return false;
+  if (v_326be8.OS === 'ios') {
+    const v_c10554 = (v_340a92 as any)?.ios_mh1104_home_meds_hidden;
+
+    if (v_c10554 === false || v_c10554 === 'false' || v_c10554 === '0') return true;
+    return false;
+  }
+  return true;
+}
+
 export function v_19dbdf(): boolean {
   if (!v_340a92) return true;
   const v_479f05 = (v_340a92 as any)?.skin_acne_hidden;
