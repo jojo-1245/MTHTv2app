@@ -1032,14 +1032,16 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
           </View>
 
           {}
-          <View style={v_d81136.section}>
-            <GradientButton
-              title={v_8d41d7('profile.offerwall')}
-              leftIcon={<Coins size={16} color="#FFFFFF" />}
-              style={v_d81136.attendanceBtn}
-              onPress={v_a2c2c9}
-            />
-          </View>
+          {false && (
+            <View style={v_d81136.section}>
+              <GradientButton
+                title={v_8d41d7('profile.offerwall')}
+                leftIcon={<Coins size={16} color="#FFFFFF" />}
+                style={v_d81136.attendanceBtn}
+                onPress={v_a2c2c9}
+              />
+            </View>
+          )}
 
           {}
           <View style={v_d81136.section}>
