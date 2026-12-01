@@ -47,6 +47,13 @@ const v_e2ca42 = v_a3453e.forwardRef<v_79c4f2, PasswordFieldProps>(
     return (
       <TextField
         ref={v_6d4ed3}
+
+        autoCapitalize="none"
+        autoCorrect={false}
+        spellCheck={false}
+        textContentType="password"
+        autoComplete="password"
+        importantForAutofill="yes"
         secureTextEntry={!v_cf55be}
         rightIcon={
           v_753c5e ? (
