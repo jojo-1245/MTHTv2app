@@ -840,6 +840,8 @@ const MyInfoEditScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
                 value={v_adc076}
                 onChangeText={v_57c91b}
                 editable={!v_88dca2}
+                autoCapitalize="none"
+                autoCorrect={false}
               />
               {v_274f50 && (
                 <Text style={[v_d81136.validationText, v_6089b6 && !v_651247 ? v_d81136.validationSuccess : v_d81136.validationError]}>
@@ -856,6 +858,8 @@ const MyInfoEditScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
                   value={v_0b3ebe}
                   onChangeText={v_dd9cbd}
                   editable={!v_88dca2}
+                  autoCapitalize="none"
+                  autoCorrect={false}
                 />
                 {v_736a24 && (
                   <Text style={[v_d81136.validationText, v_e44a98 ? v_d81136.validationSuccess : v_d81136.validationError]}>
