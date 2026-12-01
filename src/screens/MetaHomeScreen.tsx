@@ -955,7 +955,6 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
           </View>
           {}
           <View style={v_d81136.section}>
-            <Text style={v_d81136.sectionTitle}>{v_8d41d7('home.my_health_management')}</Text>
             {}
             <TouchableOpacity style={v_d81136.aiHintyBanner} onPress={v_0764b8} activeOpacity={0.85}>
               <LinearGradient
@@ -983,14 +982,16 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
               </LinearGradient>
             </TouchableOpacity>
 
-            <View style={[v_d81136.managementRow, { marginTop: v_66f2f8 }]}>
+            <Text style={[v_d81136.sectionTitle, { marginTop: v_9b1a04.medium }]}>{v_8d41d7('home.my_health_management')}</Text>
+
+            <View style={v_d81136.managementGrid}>
               {}
               {!v_9d6425() && (
               <TouchableOpacity style={[v_d81136.managementCard, { width: v_597fae }]} onPress={v_ae6f36} activeOpacity={0.8}>
                 <View style={[v_d81136.mgmtIconWrapSm, { backgroundColor: '#FEE2E2' }]}>
                   <Heart size={20} color="#EF4444" />
                 </View>
-                <Text style={v_d81136.mgmtTitleCompact}>{v_8d41d7('home.health_analysis')}</Text>
+                <Text style={v_d81136.mgmtTitleCompact} numberOfLines={1}>{v_8d41d7('home.health_analysis')}</Text>
                 <Text style={v_d81136.mgmtSubCompact} numberOfLines={2}>{v_8d41d7('home.comprehensive_health_check')}</Text>
               </TouchableOpacity>
               )}
@@ -998,16 +999,11 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
                 <View style={[v_d81136.mgmtIconWrapSm, { backgroundColor: '#DBEAFE' }]}>
                   <Droplet size={20} color="#3B82F6" />
                 </View>
-                <Text style={v_d81136.mgmtTitleCompact}>{v_8d41d7('home.skin_analysis')}</Text>
+                <Text style={v_d81136.mgmtTitleCompact} numberOfLines={1}>{v_8d41d7('home.skin_analysis')}</Text>
                 <Text style={v_d81136.mgmtSubCompact} numberOfLines={2}>
                   {v_326be8.OS === 'ios' ? v_8d41d7('home.ai_skin_diagnosis_ios') : v_8d41d7('home.ai_skin_diagnosis')}
                 </Text>
               </TouchableOpacity>
-            </View>
-
-            {}
-            {(!v_34f540() || v_2536ed()) && (
-            <View style={[v_d81136.managementRow, { marginTop: v_66f2f8 }]}>
               {!v_34f540() && (
               <TouchableOpacity
                 style={[v_d81136.managementCard, { width: v_597fae }]}
@@ -1017,7 +1013,7 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
                 <View style={[v_d81136.mgmtIconWrapSm, { backgroundColor: '#D1FAE5' }]}>
                   <Stethoscope size={20} color="#10B981" />
                 </View>
-                <Text style={v_d81136.mgmtTitleCompact}>{v_8d41d7('home.nhis_checkup')}</Text>
+                <Text style={v_d81136.mgmtTitleCompact} numberOfLines={1}>{v_8d41d7('home.nhis_checkup')}</Text>
                 <Text style={v_d81136.mgmtSubCompact} numberOfLines={2}>{v_8d41d7('home.nhis_checkup_desc')}</Text>
               </TouchableOpacity>
               )}
@@ -1030,12 +1026,11 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
                 <View style={[v_d81136.mgmtIconWrapSm, { backgroundColor: '#FEF3C7' }]}>
                   <Heart size={20} color="#F59E0B" />
                 </View>
-                <Text style={v_d81136.mgmtTitleCompact}>{v_8d41d7('home.meds_title', { defaultValue: '내 복용약' })}</Text>
+                <Text style={v_d81136.mgmtTitleCompact} numberOfLines={1}>{v_8d41d7('home.meds_title', { defaultValue: '내 복용약' })}</Text>
                 <Text style={v_d81136.mgmtSubCompact} numberOfLines={2}>{v_8d41d7('home.meds_desc', { defaultValue: '처방·복용약 참고 (의료 자문 아님)' })}</Text>
               </TouchableOpacity>
               )}
             </View>
-            )}
           </View>
 
           {}
@@ -1430,11 +1425,17 @@ const v_d81136 = v_472849.create({
   section: { paddingHorizontal: v_ff4e8b, marginBottom: v_9b1a04.xlarge },
   sectionTitle: { fontSize: v_ef658a.large, fontFamily: v_843035.bold, color: v_1bfbd0.text, marginBottom: v_9b1a04.medium },
   managementRow: { flexDirection: 'row', gap: v_66f2f8 },
+  managementGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: v_66f2f8,
+  },
   managementCard: {
     backgroundColor: '#FFFFFF',
     borderRadius: 14,
     paddingVertical: 14,
     paddingHorizontal: 14,
+    minHeight: 118,
     shadowColor: '#cccccc',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.06,
@@ -1457,6 +1458,7 @@ const v_d81136 = v_472849.create({
     fontFamily: v_843035.bold,
     color: v_1bfbd0.text,
     marginTop: 10,
+    width: '100%',
   },
   mgmtSubCompact: {
     fontSize: 11,
@@ -1464,6 +1466,8 @@ const v_d81136 = v_472849.create({
     color: '#6B7280',
     marginTop: 4,
     lineHeight: 15,
+    height: 30,
+    width: '100%',
   },
   aiHintyBanner: {
     borderRadius: 16,
