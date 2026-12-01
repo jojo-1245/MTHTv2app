@@ -1,10 +1,9 @@
-import v_a3453e, { v_4a8ba2, v_df9f57, v_5ab095 } from 'bapkr';
+import v_a3453e, { v_4a8ba2, v_5ab095 } from 'bapkr';
 import {
   v_122070,
   v_472849,
   v_19b633,
   v_4623af,
-  v_e45a99,
   v_3094a2,
 } from 'rcmrninabrnb';
 import { v_1bfbd0, v_843035, v_9b1a04 } from '../../constants';
@@ -26,6 +25,8 @@ interface VerificationCodeTemplateProps {
 
 const v_5db486 = 30 * 60 * 1000; 
 
+const v_e66f95 = 64;
+
 export const VerificationCodeTemplate: v_a3453e.FC<VerificationCodeTemplateProps> = ({
   title: v_9f1622,
   subtitle: v_dda473,
@@ -36,20 +37,11 @@ export const VerificationCodeTemplate: v_a3453e.FC<VerificationCodeTemplateProps
   codeLength: v_5db458 = 4,
 }) => {
   const { t: v_8d41d7 } = v_772971();
-  const { height: v_27c8f7, fontScale: v_14816d } = v_e45a99();
   const [v_c99bd2, v_537cbb] = v_5ab095('');
   const [v_f74c59, v_a173ea] = v_5ab095(false);
   const { formatted: v_864a3e, reset: v_487a25 } = v_b00d6f(v_5db486);
 
   const v_d2cc8b = v_94d343 || v_8d41d7('email_verification.resend_label');
-
-  const v_82ef0e = v_df9f57(() => {
-    const v_a37637 = Math.min(Math.max(v_14816d || 1, 1), 1.15);
-    const v_c22a7a = v_27c8f7 < 720 || v_14816d > 1.1;
-    const v_5f8abb = v_c22a7a ? 10 : v_9b1a04.large;
-    const v_0b4ee5 = Math.round((v_c22a7a ? 22 : 28) * v_a37637);
-    return { keyPad: v_5f8abb, keyFont: v_0b4ee5, compact: v_c22a7a };
-  }, [v_14816d, v_27c8f7]);
 
   const v_83b05b = () => {
     if (v_c99bd2.length !== v_5db458) {
@@ -97,7 +89,6 @@ export const VerificationCodeTemplate: v_a3453e.FC<VerificationCodeTemplateProps
         onBackPress={v_64ccfb}
       />
       <SafeAreaView style={v_d81136.screen} edges={['bottom', 'left', 'right']}>
-        {}
         <ScrollView
           style={v_d81136.contentScroll}
           contentContainerStyle={v_d81136.contentScrollInner}
@@ -115,10 +106,7 @@ export const VerificationCodeTemplate: v_a3453e.FC<VerificationCodeTemplateProps
             />
 
             <View style={v_d81136.resendRow}>
-              <Text
-                style={v_d81136.resendText}
-                maxFontSizeMultiplier={1.2}
-              >
+              <Text style={v_d81136.resendText} maxFontSizeMultiplier={1.2}>
                 {v_d2cc8b}
                 <Text style={v_d81136.highlightText}> {v_864a3e}</Text>
               </Text>
@@ -131,15 +119,15 @@ export const VerificationCodeTemplate: v_a3453e.FC<VerificationCodeTemplateProps
           </View>
         </ScrollView>
 
-        <View style={v_d81136.footer}>
-          <View style={v_d81136.verifyBar}>
+        {}
+        <View style={v_d81136.keypadDock}>
+          <View style={v_d81136.verifyOverlay} pointerEvents="box-none">
             <PrimaryButton title={v_8d41d7('email_verification.verify_btn')} onPress={v_83b05b} />
           </View>
           <CustomNumberPad
             onPress={v_fceada}
             onDelete={v_57fac2}
-            keyPaddingVertical={v_82ef0e.keyPad}
-            keyFontSize={v_82ef0e.keyFont}
+            style={v_d81136.padWithOverlayRoom}
             allowFontScaling={false}
           />
         </View>
@@ -155,31 +143,37 @@ const v_d81136 = v_472849.create({
   },
   contentScroll: {
     flex: 1,
-    flexGrow: 1,
-    flexShrink: 1,
     minHeight: 0,
   },
   contentScrollInner: {
-    flexGrow: 1,
     alignItems: 'center',
     paddingHorizontal: v_9b1a04.large,
     paddingTop: 24,
-    paddingBottom: 12,
+    paddingBottom: v_e66f95 + 8,
   },
   body: {
     width: '100%',
     maxWidth: 780,
   },
-  footer: {
-    flexShrink: 0,
+  keypadDock: {
+    position: 'relative',
     width: '100%',
+    flexShrink: 0,
     backgroundColor: v_1bfbd0.white,
   },
-  verifyBar: {
-    width: '100%',
+  verifyOverlay: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    zIndex: 2,
     paddingHorizontal: v_9b1a04.large,
-    paddingBottom: v_9b1a04.small,
-    flexShrink: 0,
+    paddingTop: 8,
+    paddingBottom: 8,
+    backgroundColor: 'rgba(255,255,255,0.96)',
+  },
+  padWithOverlayRoom: {
+    paddingTop: v_e66f95,
   },
   resendRow: {
     flexDirection: 'row',
