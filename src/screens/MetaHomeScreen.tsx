@@ -1242,6 +1242,68 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
 
           {}
           <View style={v_d81136.section}>
+            <View style={v_d81136.monthlyBanner}>
+              <LinearGradient
+                colors={['#F6F3FF', '#EEF2FF', '#F8F5FF']}
+                start={{ x: 0, y: 0 }}
+                end={{ x: 1, y: 1 }}
+                style={v_d81136.monthlyBannerGradient}
+              >
+                <View style={v_d81136.monthlyBannerTop}>
+                  <View style={v_d81136.monthlyBannerIcon}>
+                    <CalendarCheck size={20} color="#7C3AED" />
+                  </View>
+                  <View style={v_d81136.monthlyBannerTextCol}>
+                    <Text style={v_d81136.monthlyBannerTitle} numberOfLines={1}>
+                      {v_8d41d7('home.monthly_step_bonus_title')}
+                    </Text>
+                    <Text style={v_d81136.monthlyBannerSub} numberOfLines={2}>
+                      {v_8d41d7('home.monthly_days_achieved')}{' '}
+                      <Text style={v_d81136.monthlyBannerSubAccent}>
+                        {v_4ce971?.days_achieved ?? 0}/{v_4ce971?.days_total ?? 31}
+                        {v_8d41d7('home.days_unit')}
+                      </Text>
+                      {' · '}
+                      {v_8d41d7('home.goal_reward_prefix')}
+                      <Text style={v_d81136.monthlyBannerSubAccent}>
+                        +{v_4ce971?.bonus_amount ?? '1.0'} MTHT
+                      </Text>
+                    </Text>
+                  </View>
+                  <View style={v_d81136.monthlyBannerPill}>
+                    <Footprints size={14} color="#7C3AED" />
+                    <Text style={v_d81136.monthlyBannerPillText}>
+                      {v_4ce971?.days_achieved ?? 0}/{v_4ce971?.days_total ?? 31}
+                    </Text>
+                  </View>
+                </View>
+                <View style={[
+                  v_d81136.monthlyBannerStatus,
+                  v_4ce971?.is_completed && v_d81136.monthlyBannerStatusDone,
+                ]}>
+                  {v_4ce971?.is_completed ? (
+                    <Check size={14} color="#7C3AED" />
+                  ) : (
+                    <Footprints size={14} color="#A78BFA" />
+                  )}
+                  <Text
+                    style={[
+                      v_d81136.monthlyBannerStatusText,
+                      v_4ce971?.is_completed && v_d81136.monthlyBannerStatusTextDone,
+                    ]}
+                    numberOfLines={2}
+                  >
+                    {v_4ce971?.is_completed
+                      ? v_8d41d7('home.monthly_bonus_received')
+                      : v_8d41d7('home.monthly_bonus_warning')}
+                  </Text>
+                </View>
+              </LinearGradient>
+            </View>
+
+            {}
+            {false && (
+            <>
             <Text style={v_d81136.sectionTitle}>{v_8d41d7('home.monthly_step_bonus_title')}</Text>
             <View style={[v_d81136.challengeCardWrapper, v_d81136.monthlyBonusCardWrapper]}>
               <LinearGradient
@@ -1284,6 +1346,8 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
                 )}
               </LinearGradient>
             </View>
+            </>
+            )}
           </View>
 
           {
@@ -1607,6 +1671,92 @@ const v_d81136 = v_472849.create({
     shadowRadius: 14,
     elevation: 5,
     backgroundColor: '#FFFFFF',
+  },
+  monthlyBanner: {
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: '#DDD6FE',
+    overflow: 'hidden',
+    shadowColor: '#A78BFA',
+    shadowOffset: { width: 0, height: 3 },
+    shadowOpacity: 0.12,
+    shadowRadius: 8,
+    elevation: 3,
+  },
+  monthlyBannerGradient: {
+    paddingVertical: 14,
+    paddingHorizontal: 14,
+    gap: 10,
+  },
+  monthlyBannerTop: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
+  monthlyBannerIcon: {
+    width: 40,
+    height: 40,
+    borderRadius: 12,
+    backgroundColor: 'rgba(124, 58, 237, 0.12)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  monthlyBannerTextCol: {
+    flex: 1,
+    minWidth: 0,
+  },
+  monthlyBannerTitle: {
+    fontSize: 15,
+    fontFamily: v_843035.bold,
+    color: '#1F2937',
+  },
+  monthlyBannerSub: {
+    marginTop: 4,
+    fontSize: 12,
+    fontFamily: v_843035.regular,
+    color: '#6B7280',
+    lineHeight: 17,
+  },
+  monthlyBannerSubAccent: {
+    fontFamily: v_843035.semibold,
+    color: '#7C3AED',
+  },
+  monthlyBannerPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    backgroundColor: 'rgba(124, 58, 237, 0.1)',
+    borderRadius: 999,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+  },
+  monthlyBannerPillText: {
+    fontSize: 12,
+    fontFamily: v_843035.semibold,
+    color: '#7C3AED',
+  },
+  monthlyBannerStatus: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    backgroundColor: 'rgba(255,255,255,0.55)',
+    borderRadius: 10,
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+  },
+  monthlyBannerStatusDone: {
+    backgroundColor: 'rgba(124, 58, 237, 0.1)',
+  },
+  monthlyBannerStatusText: {
+    flex: 1,
+    fontSize: 12,
+    fontFamily: v_843035.regular,
+    color: '#6B7280',
+    lineHeight: 16,
+  },
+  monthlyBannerStatusTextDone: {
+    color: '#7C3AED',
+    fontFamily: v_843035.medium,
   },
   challengeCard: { padding: v_9b1a04.large, overflow: 'hidden', borderRadius: 12 },
   challengeHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 16 },
