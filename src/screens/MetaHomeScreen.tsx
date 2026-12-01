@@ -979,22 +979,29 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
             </View>
             {}
             <TouchableOpacity style={[v_d81136.aiHintyBanner, { marginTop: v_66f2f8 }]} onPress={v_0764b8} activeOpacity={0.85}>
-              <View style={v_d81136.aiHintyBannerBody}>
-                <View style={v_d81136.aiHintyBannerTextCol}>
-                  <View style={v_d81136.aiHintyBannerTitleRow}>
-                    <Text style={v_d81136.aiHintyBannerTitle} numberOfLines={1}>{v_8d41d7('home.ai_hinty_health_checkup')}</Text>
-                    <View style={v_d81136.aiHintyBannerBadge}>
-                      <Text style={v_d81136.aiHintyBannerBadgeText}>{v_8d41d7('home.ai_hinty_banner_badge', { defaultValue: 'AI 상담' })}</Text>
+              <LinearGradient
+                colors={['#F7F5FF', '#EEF2FF', '#F8F0FF']}
+                start={{ x: 0, y: 0 }}
+                end={{ x: 1, y: 1 }}
+                style={v_d81136.aiHintyBannerGradient}
+              >
+                <View style={v_d81136.aiHintyBannerBody}>
+                  <View style={v_d81136.aiHintyBannerTextCol}>
+                    <View style={v_d81136.aiHintyBannerTitleRow}>
+                      <Text style={v_d81136.aiHintyBannerTitle} numberOfLines={1}>{v_8d41d7('home.ai_hinty_health_checkup')}</Text>
+                      <View style={v_d81136.aiHintyBannerBadge}>
+                        <Text style={v_d81136.aiHintyBannerBadgeText}>{v_8d41d7('home.ai_hinty_banner_badge', { defaultValue: 'AI 상담' })}</Text>
+                      </View>
                     </View>
+                    <Text style={v_d81136.aiHintyBannerSub} numberOfLines={2}>
+                      {v_8d41d7('home.ai_hinty_banner_sub', { defaultValue: '건강 질문하고 ' })}
+                      <Text style={v_d81136.aiHintyBannerSubAccent}>{v_8d41d7('home.ai_hinty_banner_sub_accent', { defaultValue: '맞춤 상담' })}</Text>
+                      {v_8d41d7('home.ai_hinty_banner_sub_tail', { defaultValue: ' 받아보세요' })}
+                    </Text>
                   </View>
-                  <Text style={v_d81136.aiHintyBannerSub} numberOfLines={2}>
-                    {v_8d41d7('home.ai_hinty_banner_sub', { defaultValue: '건강 질문하고 ' })}
-                    <Text style={v_d81136.aiHintyBannerSubAccent}>{v_8d41d7('home.ai_hinty_banner_sub_accent', { defaultValue: '맞춤 상담' })}</Text>
-                    {v_8d41d7('home.ai_hinty_banner_sub_tail', { defaultValue: ' 받아보세요' })}
-                  </Text>
+                  <Image source={v_103040} style={v_d81136.aiHintyBannerImage} resizeMode="contain" />
                 </View>
-                <Image source={v_103040} style={v_d81136.aiHintyBannerImage} resizeMode="contain" />
-              </View>
+              </LinearGradient>
             </TouchableOpacity>
 
             {}
@@ -1458,17 +1465,19 @@ const v_d81136 = v_472849.create({
     lineHeight: 15,
   },
   aiHintyBanner: {
-    backgroundColor: '#FFFFFF',
     borderRadius: 16,
     borderWidth: 1,
-    borderColor: '#DCE3F5',
-    paddingVertical: 14,
-    paddingHorizontal: 16,
-    shadowColor: '#B6C0DE',
+    borderColor: '#D8DEF5',
+    overflow: 'hidden',
+    shadowColor: '#9AA3D4',
     shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.12,
+    shadowOpacity: 0.14,
     shadowRadius: 10,
     elevation: 3,
+  },
+  aiHintyBannerGradient: {
+    paddingVertical: 14,
+    paddingHorizontal: 16,
   },
   aiHintyBannerBody: {
     flexDirection: 'row',
@@ -1491,7 +1500,7 @@ const v_d81136 = v_472849.create({
     color: '#1F2937',
   },
   aiHintyBannerBadge: {
-    backgroundColor: '#EEF2F8',
+    backgroundColor: 'rgba(97, 95, 255, 0.12)',
     borderRadius: 999,
     paddingHorizontal: 8,
     paddingVertical: 3,
@@ -1499,7 +1508,7 @@ const v_d81136 = v_472849.create({
   aiHintyBannerBadgeText: {
     fontSize: 11,
     fontFamily: v_843035.medium,
-    color: '#6B7280',
+    color: '#615FFF',
   },
   aiHintyBannerSub: {
     marginTop: 6,
