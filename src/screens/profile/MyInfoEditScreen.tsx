@@ -671,15 +671,11 @@ const MyInfoEditScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
     const v_d199d8 = v_c3eac4 === 'none' ? null : v_91bb22.getGenderCode(v_c3eac4);
     const v_78ba6e = v_f83808 === 'select' ? null : v_91bb22.getAgeCode(v_f83808);
 
-    const v_fef913 = v_4d1e97.replace(/\D/g, '') || '';
-    const v_cd6a90 = v_28c267(v_088b9e);
-    const v_25660a =
-      v_c01add || !v_cd6a90
-        ? null
-        : v_fef913 + v_cd6a90;
+    const v_165aa6 = v_4d1e97.replace(/\D/g, '') || '';
+    const v_cd6a90 = v_28c267(v_088b9e, v_165aa6 || undefined);
     const v_49ea09 =
-      v_25660a && v_25660a.replace(/\D/g, '').length >= 8
-        ? v_25660a.replace(/\D/g, '')
+      !v_c01add && v_cd6a90 && v_cd6a90.replace(/\D/g, '').length >= 8
+        ? v_cd6a90.replace(/\D/g, '')
         : null;
 
     const v_931bf0 = {
