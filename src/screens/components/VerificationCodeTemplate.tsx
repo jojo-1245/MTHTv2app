@@ -1,5 +1,6 @@
 import v_a3453e, { v_4a8ba2, v_5ab095 } from 'bapkr';
 import {
+  v_122070,
   v_472849,
   v_19b633,
   v_4623af,
@@ -23,6 +24,8 @@ interface VerificationCodeTemplateProps {
 }
 
 const v_5db486 = 30 * 60 * 1000; 
+
+const v_e66f95 = 64;
 
 export const VerificationCodeTemplate: v_a3453e.FC<VerificationCodeTemplateProps> = ({
   title: v_9f1622,
@@ -85,8 +88,14 @@ export const VerificationCodeTemplate: v_a3453e.FC<VerificationCodeTemplateProps
         showBackButton
         onBackPress={v_64ccfb}
       />
-      <SafeAreaView style={v_d81136.screen}>
-        <View style={v_d81136.content}>
+      <SafeAreaView style={v_d81136.screen} edges={['bottom', 'left', 'right']}>
+        <ScrollView
+          style={v_d81136.contentScroll}
+          contentContainerStyle={v_d81136.contentScrollInner}
+          keyboardShouldPersistTaps="handled"
+          bounces={false}
+          showsVerticalScrollIndicator={false}
+        >
           <View style={v_d81136.body}>
             <OtpInput
               value={v_c99bd2}
@@ -97,19 +106,31 @@ export const VerificationCodeTemplate: v_a3453e.FC<VerificationCodeTemplateProps
             />
 
             <View style={v_d81136.resendRow}>
-              <Text style={v_d81136.resendText}>
+              <Text style={v_d81136.resendText} maxFontSizeMultiplier={1.2}>
                 {v_d2cc8b}
                 <Text style={v_d81136.highlightText}> {v_864a3e}</Text>
               </Text>
               <TouchableOpacity onPress={v_cf9840}>
-                <Text style={v_d81136.resendButton}>{v_8d41d7('email_verification.resend')}</Text>
+                <Text style={v_d81136.resendButton} maxFontSizeMultiplier={1.2}>
+                  {v_8d41d7('email_verification.resend')}
+                </Text>
               </TouchableOpacity>
             </View>
+          </View>
+        </ScrollView>
 
+        {}
+        <View style={v_d81136.keypadDock}>
+          <View style={v_d81136.verifyOverlay} pointerEvents="box-none">
             <PrimaryButton title={v_8d41d7('email_verification.verify_btn')} onPress={v_83b05b} />
           </View>
+          <CustomNumberPad
+            onPress={v_fceada}
+            onDelete={v_57fac2}
+            style={v_d81136.padWithOverlayRoom}
+            allowFontScaling={false}
+          />
         </View>
-        <CustomNumberPad onPress={v_fceada} onDelete={v_57fac2} />
       </SafeAreaView>
     </View>
   );
@@ -120,23 +141,50 @@ const v_d81136 = v_472849.create({
     flex: 1,
     backgroundColor: v_1bfbd0.white,
   },
-  content: {
+  contentScroll: {
     flex: 1,
+    minHeight: 0,
+  },
+  contentScrollInner: {
     alignItems: 'center',
     paddingHorizontal: v_9b1a04.large,
-    paddingTop: 32,
+    paddingTop: 24,
+    paddingBottom: v_e66f95 + 8,
   },
   body: {
     width: '100%',
     maxWidth: 780,
   },
+  keypadDock: {
+    position: 'relative',
+    width: '100%',
+    flexShrink: 0,
+    backgroundColor: v_1bfbd0.white,
+  },
+  verifyOverlay: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    zIndex: 2,
+    paddingHorizontal: v_9b1a04.large,
+    paddingTop: 8,
+    paddingBottom: 8,
+    backgroundColor: 'rgba(255,255,255,0.96)',
+  },
+  padWithOverlayRoom: {
+    paddingTop: v_e66f95,
+  },
   resendRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    marginTop: v_9b1a04.medium,
     marginBottom: v_9b1a04.large,
+    gap: 8,
   },
   resendText: {
+    flex: 1,
     fontSize: 14,
     fontFamily: v_843035.regular,
     color: v_1bfbd0.secondaryText,
@@ -151,4 +199,3 @@ const v_d81136 = v_472849.create({
     color: v_1bfbd0.text,
   },
 });
-

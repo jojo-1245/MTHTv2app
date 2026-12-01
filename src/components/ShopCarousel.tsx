@@ -176,7 +176,7 @@ const v_d81136 = v_472849.create({
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: v_9b1a04.medium },
   title: { fontSize: v_ef658a.large, fontFamily: v_843035.bold, color: v_1bfbd0.text },
   sectionTitleSpacing: { marginBottom: v_9b1a04.medium },
-  viewAll: { fontSize: 14, fontFamily: v_843035.semibold, color: '#3B82F6' },
+  viewAll: { fontSize: 14, fontFamily: v_843035.semibold, color: '#615FFF' },
   list: { paddingRight: v_ff4e8b },
   card: { borderRadius: 16, overflow: 'hidden', borderWidth: 1, borderColor: '#E5E7EB', backgroundColor: '#FFFFFF' },
   imageBox: { borderTopLeftRadius: 16, borderTopRightRadius: 16, paddingVertical: 16, paddingHorizontal: 12, alignItems: 'center', justifyContent: 'center', minHeight: 120 },

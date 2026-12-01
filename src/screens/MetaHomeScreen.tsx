@@ -24,12 +24,14 @@ import {
   v_0ae9ff,
   v_1df8e7,
   v_3ebb07,
+  v_6a6a7c,
   v_2d13e9,
   v_20f6a6,
   v_1a7837,
   v_7ebf51,
   v_4ce80f,
   v_56d16a,
+  v_143e48,
   v_e4f0c5,
   v_3e7a50,
   v_c940dd,
@@ -38,7 +40,7 @@ import {
 import { v_e0068c } from 'vvfgtwbmdpbnvhtfbtbgudicfmpscw';
 import { v_b5df25 } from 'ernurodqvmtspux';
 import { v_5ade23 } from 'xbfwaaanosqvazmrqoah';
-import { v_570c34, v_1c1837, v_dd725b, v_1a40c4, v_9cafa7, v_3b68d0 } from '../components';
+import { v_570c34, v_1c1837, v_dd725b, v_9cafa7, v_3b68d0 } from '../components';
 import { v_8d3e4b } from '../components/WalletV2SetupGate';
 import { v_889fad } from '../components/AlertHost';
 import { v_772971 } from 'jmpfvteuuztnp';
@@ -210,7 +212,6 @@ const v_f429e0 = v_a3453e.memo(({ greetingSentences: v_6562a2, language: v_05bb1
     </>
   );
 });
-const v_2e47ea = require('../../assets/images/robot_face.png');
 const v_9c75ed = [
   require('../../assets/images/product/yucod_01.png'),
   require('../../assets/images/product/yucod_02.png'),
@@ -960,108 +961,101 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
               {}
               {!v_9d6425() && (
               <TouchableOpacity style={[v_d81136.managementCard, { width: v_597fae }]} onPress={v_ae6f36} activeOpacity={0.8}>
-                <View style={[v_d81136.mgmtCardDeco, { backgroundColor: 'rgba(239, 68, 68, 0.15)' }]} />
-                <View style={[v_d81136.mgmtCardDeco2, { backgroundColor: 'rgba(239, 68, 68, 0.15)' }]} />
-                <View style={[v_d81136.mgmtIconWrap, { backgroundColor: '#FEE2E2' }]}>
-                  <Heart size={28} color="#EF4444" />
+                <View style={[v_d81136.mgmtIconWrapSm, { backgroundColor: '#FEE2E2' }]}>
+                  <Heart size={20} color="#EF4444" />
                 </View>
-                <View>
-                  <Text style={v_d81136.mgmtTitle}>{v_8d41d7('home.health_analysis')}</Text>
-                  <Text style={v_d81136.mgmtSub}>{v_8d41d7('home.comprehensive_health_check')}</Text>
-                </View>
-                <Text style={[v_d81136.mgmtLink, { color: '#EF4444' }]}>{v_8d41d7('home.start_btn')}</Text>
+                <Text style={v_d81136.mgmtTitleCompact}>{v_8d41d7('home.health_analysis')}</Text>
+                <Text style={v_d81136.mgmtSubCompact} numberOfLines={2}>{v_8d41d7('home.comprehensive_health_check')}</Text>
               </TouchableOpacity>
               )}
               <TouchableOpacity style={[v_d81136.managementCard, { width: v_597fae }]} onPress={v_74d6ea} activeOpacity={0.8}>
-                <View style={[v_d81136.mgmtCardDeco, { backgroundColor: 'rgba(59, 130, 246, 0.15)' }]} />
-                <View style={[v_d81136.mgmtCardDeco2, { backgroundColor: 'rgba(59, 130, 246, 0.15)' }]} />
-                <View style={[v_d81136.mgmtIconWrap, { backgroundColor: '#DBEAFE' }]}>
-                  <Droplet size={28} color="#3B82F6" />
+                <View style={[v_d81136.mgmtIconWrapSm, { backgroundColor: '#DBEAFE' }]}>
+                  <Droplet size={20} color="#3B82F6" />
                 </View>
-                <Text style={v_d81136.mgmtTitle}>{v_8d41d7('home.skin_analysis')}</Text>
-                <Text style={v_d81136.mgmtSub}>{v_326be8.OS === 'ios' ? v_8d41d7('home.ai_skin_diagnosis_ios') : v_8d41d7('home.ai_skin_diagnosis')}</Text>
-                <Text style={v_d81136.mgmtLink}>{v_8d41d7('home.start_btn')}</Text>
+                <Text style={v_d81136.mgmtTitleCompact}>{v_8d41d7('home.skin_analysis')}</Text>
+                <Text style={v_d81136.mgmtSubCompact} numberOfLines={2}>
+                  {v_326be8.OS === 'ios' ? v_8d41d7('home.ai_skin_diagnosis_ios') : v_8d41d7('home.ai_skin_diagnosis')}
+                </Text>
               </TouchableOpacity>
             </View>
             {}
-            {!v_34f540() && (
-            <TouchableOpacity
-              style={v_d81136.managementCardWide}
-              onPress={v_e6d488}
-              activeOpacity={0.8}
-            >
-              <View style={[v_d81136.mgmtCardDeco, { backgroundColor: 'rgba(16, 185, 129, 0.15)' }]} />
-              <View style={[v_d81136.mgmtCardDeco2, { backgroundColor: 'rgba(16, 185, 129, 0.15)' }]} />
-              <View style={v_d81136.managementCardWideContent}>
-                <View style={[v_d81136.mgmtIconWrap, { backgroundColor: '#D1FAE5' }]}>
-                  <Stethoscope size={28} color="#10B981" />
+            <TouchableOpacity style={[v_d81136.aiHintyCompact, { marginTop: v_66f2f8 }]} onPress={v_0764b8} activeOpacity={0.85}>
+              <LinearGradient
+                colors={['#615FFF', '#AD46FF']}
+                start={{ x: 0, y: 0.5 }}
+                end={{ x: 1, y: 0.5 }}
+                style={v_d81136.aiHintyCompactGradient}
+              >
+                <View style={v_d81136.aiHintyCompactIcon}>
+                  <MessageCircle size={18} color="#FFFFFF" />
                 </View>
-                <View style={v_d81136.managementCardWideText}>
-                  <Text style={v_d81136.mgmtTitle}>{v_8d41d7('home.nhis_checkup')}</Text>
-                  <Text style={v_d81136.mgmtSub}>{v_8d41d7('home.nhis_checkup_desc')}</Text>
+                <View style={v_d81136.aiHintyCompactText}>
+                  <Text style={v_d81136.aiHintyCompactTitle} numberOfLines={1}>{v_8d41d7('home.ai_hinty_health_checkup')}</Text>
+                  <Text style={v_d81136.aiHintyCompactDesc} numberOfLines={1}>{v_8d41d7('home.ai_hinty_start')}</Text>
                 </View>
-                <Text style={[v_d81136.mgmtLink, { color: '#10B981' }]}>{v_8d41d7('home.start_btn')}</Text>
-              </View>
+                <ChevronRight size={18} color="rgba(255,255,255,0.85)" />
+              </LinearGradient>
             </TouchableOpacity>
+
+            {}
+            {!v_34f540() && (
+            <View style={[v_d81136.managementRow, { marginTop: v_66f2f8 }]}>
+              <TouchableOpacity
+                style={[v_d81136.managementCard, v_d81136.managementCardFull]}
+                onPress={v_e6d488}
+                activeOpacity={0.8}
+              >
+                <View style={[v_d81136.mgmtIconWrapSm, { backgroundColor: '#D1FAE5' }]}>
+                  <Stethoscope size={20} color="#10B981" />
+                </View>
+                <Text style={v_d81136.mgmtTitleCompact}>{v_8d41d7('home.nhis_checkup')}</Text>
+                <Text style={v_d81136.mgmtSubCompact} numberOfLines={2}>{v_8d41d7('home.nhis_checkup_desc')}</Text>
+              </TouchableOpacity>
+            </View>
             )}
+
             {}
             {v_2536ed() && (
-            <TouchableOpacity
-              style={v_d81136.managementCardWide}
-              onPress={v_6a7c83}
-              activeOpacity={0.8}
-            >
-              <View style={[v_d81136.mgmtCardDeco, { backgroundColor: 'rgba(245, 158, 11, 0.15)' }]} />
-              <View style={[v_d81136.mgmtCardDeco2, { backgroundColor: 'rgba(245, 158, 11, 0.15)' }]} />
-              <View style={v_d81136.managementCardWideContent}>
-                <View style={[v_d81136.mgmtIconWrap, { backgroundColor: '#FEF3C7' }]}>
-                  <Heart size={28} color="#F59E0B" />
+            <View style={[v_d81136.managementRow, { marginTop: v_66f2f8 }]}>
+              <TouchableOpacity
+                style={[v_d81136.managementCard, v_d81136.managementCardFull]}
+                onPress={v_6a7c83}
+                activeOpacity={0.8}
+              >
+                <View style={[v_d81136.mgmtIconWrapSm, { backgroundColor: '#FEF3C7' }]}>
+                  <Heart size={20} color="#F59E0B" />
                 </View>
-                <View style={v_d81136.managementCardWideText}>
-                  <Text style={v_d81136.mgmtTitle}>{v_8d41d7('home.meds_title', { defaultValue: '내 복용약' })}</Text>
-                  <Text style={v_d81136.mgmtSub}>{v_8d41d7('home.meds_desc', { defaultValue: '처방·복용약 참고 (의료 자문 아님)' })}</Text>
-                </View>
-                <Text style={[v_d81136.mgmtLink, { color: '#F59E0B' }]}>{v_8d41d7('home.start_btn')}</Text>
-              </View>
-            </TouchableOpacity>
+                <Text style={v_d81136.mgmtTitleCompact}>{v_8d41d7('home.meds_title', { defaultValue: '내 복용약' })}</Text>
+                <Text style={v_d81136.mgmtSubCompact} numberOfLines={2}>{v_8d41d7('home.meds_desc', { defaultValue: '처방·복용약 참고 (의료 자문 아님)' })}</Text>
+              </TouchableOpacity>
+            </View>
             )}
           </View>
 
           {}
-          <View style={v_d81136.aiHintyCard}>
-            <LinearGradient
-              colors={['#615FFF', '#AD46FF']}
-              start={{ x: 0.5, y: 0 }}
-              end={{ x: 0.5, y: 1 }}
-              style={v_d81136.aiHintyGradient}
-            >
-              <View style={v_d81136.aiHintyTitleRow}>
-                <Image source={v_2e47ea} style={v_d81136.aiHintyRobot} resizeMode="contain" />
-                <Text style={v_d81136.aiHintyTitle}>{v_8d41d7('home.ai_hinty_health_checkup')}</Text>
-              </View>
-              <Text style={v_d81136.aiHintyDesc}>{v_8d41d7('home.ai_hinty_health_desc')}</Text>
-              {
-
-}
-              <Button
-                variant="filled"
-                title={v_8d41d7('home.ai_hinty_start')}
-                onPress={v_0764b8}
-                style={v_d81136.aiHintyBtn}
-                textStyle={v_d81136.aiHintyBtnText}
-              />
-            </LinearGradient>
-          </View>
-
-          {}
-          <View style={v_d81136.section}>
-            <GradientButton
-              title={v_8d41d7('profile.offerwall')}
-              leftIcon={<Coins size={16} color="#FFFFFF" />}
-              style={v_d81136.attendanceBtn}
-              onPress={v_a2c2c9}
-            />
-          </View>
+          {false && (
+            <View style={v_d81136.section}>
+              <TouchableOpacity style={v_d81136.offerwallBanner} onPress={v_a2c2c9} activeOpacity={0.85}>
+                <LinearGradient
+                  colors={['#4C1D95', '#7C3AED', '#A78BFA']}
+                  start={{ x: 0, y: 0.5 }}
+                  end={{ x: 1, y: 0.5 }}
+                  style={v_d81136.offerwallBannerGradient}
+                >
+                  <View style={v_d81136.offerwallBannerIcon}>
+                    <Coins size={20} color="#FFFFFF" />
+                  </View>
+                  <View style={v_d81136.offerwallBannerText}>
+                    <Text style={v_d81136.offerwallBannerTitle}>{v_8d41d7('profile.offerwall')}</Text>
+                    <Text style={v_d81136.offerwallBannerSub} numberOfLines={1}>
+                      {v_8d41d7('home.offerwall_banner_sub', { defaultValue: '미션 참여하고 포인트 받기' })}
+                    </Text>
+                  </View>
+                  <ChevronRight size={18} color="rgba(255,255,255,0.85)" />
+                </LinearGradient>
+              </TouchableOpacity>
+            </View>
+          )}
 
           {}
           <View style={v_d81136.section}>
@@ -1432,85 +1426,111 @@ const v_d81136 = v_472849.create({
   managementRow: { flexDirection: 'row', gap: v_66f2f8 },
   managementCard: {
     backgroundColor: '#FFFFFF',
-    borderRadius: 16,
-    padding: v_9b1a04.large,
+    borderRadius: 14,
+    paddingVertical: 14,
+    paddingHorizontal: 14,
     shadowColor: '#cccccc',
     shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.08,
-    shadowRadius: 8,
-    elevation: 4,
+    shadowOpacity: 0.06,
+    shadowRadius: 6,
+    elevation: 3,
     overflow: 'hidden',
-    alignItems: 'center',
+    alignItems: 'flex-start',
     borderWidth: 1,
     borderColor: v_1bfbd0.borderLight,
   },
-  managementCardWide: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 16,
-    padding: v_9b1a04.large,
-    shadowColor: '#cccccc',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.08,
-    shadowRadius: 8,
-    elevation: 4,
-    overflow: 'hidden',
-    borderWidth: 1,
-    borderColor: v_1bfbd0.borderLight,
-    width: '100%',
-    marginTop: v_66f2f8,
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  managementCardWideContent: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    flex: 1,
-    gap: v_9b1a04.medium,
-  },
-  managementCardWideText: {
+  managementCardFull: {
     flex: 1,
   },
-  mgmtCardDeco: {
-    position: 'absolute',
-    top: -20,
-    right: -25,
-    width: 75,
-    height: 75,
-    borderRadius: 75,
-    opacity: 0.3,
-  },
-  mgmtCardDeco2: {
-    position: 'absolute',
-    bottom: -24,
-    left: -24,
-    width: 100,
-    height: 100,
-    borderRadius: 100,
-    opacity: 0.3,
-  },
-  mgmtIconWrap: {
-    width: 48,
-    height: 48,
-    borderRadius: 12,
+  mgmtIconWrapSm: {
+    width: 36,
+    height: 36,
+    borderRadius: 10,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  mgmtTitle: { fontSize: v_ef658a.large, fontFamily: v_843035.bold, color: v_1bfbd0.text, marginTop: 12 },
-  mgmtSub: { fontSize: 12, fontFamily: v_843035.regular, color: '#6B7280', marginTop: 4 },
-  mgmtLink: { fontSize: 14, fontFamily: v_843035.semibold, color: '#3B82F6', marginTop: 8 },
-  aiHintyCard: { marginHorizontal: v_ff4e8b, marginBottom: v_9b1a04.xlarge, borderRadius: 14, overflow: 'hidden', shadowColor: '#000', shadowOffset: { width: 0, height: 10 }, shadowOpacity: 0.1, shadowRadius: 15, elevation: 6 },
-  aiHintyGradient: { padding: v_9b1a04.large },
-  aiHintyTop: { fontSize: 12, fontFamily: v_843035.medium, color: 'rgba(255,255,255,0.9)', marginBottom: 8 },
-  aiHintyTitleRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 8 },
-  aiHintyRobot: { width: 32, height: 32 },
-  aiHintyTitle: { fontSize: 18, fontFamily: v_843035.bold, color: '#FFFFFF', flex: 1 },
-  aiHintyDesc: { fontSize: 13, fontFamily: v_843035.regular, color: 'rgba(255,255,255,0.9)', lineHeight: 20, marginBottom: 16 },
-  familySection: { flexDirection: 'row', gap: 12, marginBottom: 16, backgroundColor: 'rgba(255,255,255,0.15)', borderRadius: 12, padding: 12 },
-  familySectionInner: { flex: 1 },
-  familyTitle: { fontSize: 14, fontFamily: v_843035.semibold, color: '#FFFFFF' },
-  familyDesc: { fontSize: 12, fontFamily: v_843035.regular, color: 'rgba(255,255,255,0.85)', marginTop: 4 },
-  aiHintyBtn: { backgroundColor: '#FFFFFF', borderWidth: 0 },
-  aiHintyBtnText: { color: '#4F39F6' },
+  mgmtTitleCompact: {
+    fontSize: v_ef658a.medium,
+    fontFamily: v_843035.bold,
+    color: v_1bfbd0.text,
+    marginTop: 10,
+  },
+  mgmtSubCompact: {
+    fontSize: 11,
+    fontFamily: v_843035.regular,
+    color: '#6B7280',
+    marginTop: 4,
+    lineHeight: 15,
+  },
+  aiHintyCompact: {
+    borderRadius: 12,
+    overflow: 'hidden',
+  },
+  aiHintyCompactGradient: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 12,
+    paddingHorizontal: 14,
+    gap: 10,
+  },
+  aiHintyCompactIcon: {
+    width: 36,
+    height: 36,
+    borderRadius: 10,
+    backgroundColor: 'rgba(255,255,255,0.2)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  aiHintyCompactText: {
+    flex: 1,
+    minWidth: 0,
+  },
+  aiHintyCompactTitle: {
+    fontSize: 14,
+    fontFamily: v_843035.semibold,
+    color: '#FFFFFF',
+  },
+  aiHintyCompactDesc: {
+    fontSize: 11,
+    fontFamily: v_843035.regular,
+    color: 'rgba(255,255,255,0.85)',
+    marginTop: 2,
+  },
+  offerwallBanner: {
+    borderRadius: 14,
+    overflow: 'hidden',
+  },
+  offerwallBannerGradient: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 16,
+    paddingHorizontal: 16,
+    gap: 12,
+    minHeight: 64,
+  },
+  offerwallBannerIcon: {
+    width: 40,
+    height: 40,
+    borderRadius: 12,
+    backgroundColor: 'rgba(255,255,255,0.2)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  offerwallBannerText: {
+    flex: 1,
+    minWidth: 0,
+  },
+  offerwallBannerTitle: {
+    fontSize: 15,
+    fontFamily: v_843035.bold,
+    color: '#FFFFFF',
+  },
+  offerwallBannerSub: {
+    fontSize: 12,
+    fontFamily: v_843035.regular,
+    color: 'rgba(255,255,255,0.85)',
+    marginTop: 2,
+  },
   attendanceCardWrapper: { overflow: 'hidden', borderRadius: 14, borderWidth: 1.108, borderColor: "#efefef", shadowColor: '#cccccc', shadowOffset: { width: 0, height: 10 }, shadowOpacity: 0.1, shadowRadius: 15, elevation: 6, backgroundColor: '#ffffff' },
   attendanceCard: { padding: v_9b1a04.large, overflow: 'hidden', borderRadius: 14 },
   attendanceHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 16 },
