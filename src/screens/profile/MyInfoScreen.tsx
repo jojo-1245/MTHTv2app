@@ -148,9 +148,12 @@ const MyInfoScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
       },
     ];
 
-  const v_81049d = v_160272
-    ? v_0dea6d.filter((v_8c0b26) => v_8c0b26.id !== 'offerwall' && v_8c0b26.id !== 'consent')
-    : v_0dea6d;
+  const v_81049d = v_0dea6d.filter((v_8c0b26) => {
+
+    if (v_8c0b26.id === 'offerwall') return false;
+    if (v_8c0b26.id === 'consent' && v_160272) return false;
+    return true;
+  });
 
   const v_a2c2c9 = () => {
     if (__DEV__) console.log('[Offerwall] handleOfferwall pressed');
