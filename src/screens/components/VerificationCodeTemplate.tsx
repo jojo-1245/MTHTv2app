@@ -85,7 +85,7 @@ export const VerificationCodeTemplate: v_a3453e.FC<VerificationCodeTemplateProps
         showBackButton
         onBackPress={v_64ccfb}
       />
-      <SafeAreaView style={v_d81136.screen}>
+      <SafeAreaView style={v_d81136.screen} edges={['bottom', 'left', 'right']}>
         <View style={v_d81136.content}>
           <View style={v_d81136.body}>
             <OtpInput
@@ -105,9 +105,11 @@ export const VerificationCodeTemplate: v_a3453e.FC<VerificationCodeTemplateProps
                 <Text style={v_d81136.resendButton}>{v_8d41d7('email_verification.resend')}</Text>
               </TouchableOpacity>
             </View>
-
-            <PrimaryButton title={v_8d41d7('email_verification.verify_btn')} onPress={v_83b05b} />
           </View>
+        </View>
+        {}
+        <View style={v_d81136.verifyBar}>
+          <PrimaryButton title={v_8d41d7('email_verification.verify_btn')} onPress={v_83b05b} />
         </View>
         <CustomNumberPad onPress={v_fceada} onDelete={v_57fac2} />
       </SafeAreaView>
@@ -129,6 +131,11 @@ const v_d81136 = v_472849.create({
   body: {
     width: '100%',
     maxWidth: 780,
+  },
+  verifyBar: {
+    width: '100%',
+    paddingHorizontal: v_9b1a04.large,
+    paddingBottom: v_9b1a04.medium,
   },
   resendRow: {
     flexDirection: 'row',
