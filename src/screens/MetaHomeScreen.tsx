@@ -956,29 +956,8 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
           {}
           <View style={v_d81136.section}>
             <Text style={v_d81136.sectionTitle}>{v_8d41d7('home.my_health_management')}</Text>
-            <View style={v_d81136.managementRow}>
-              {}
-              {!v_9d6425() && (
-              <TouchableOpacity style={[v_d81136.managementCard, { width: v_597fae }]} onPress={v_ae6f36} activeOpacity={0.8}>
-                <View style={[v_d81136.mgmtIconWrapSm, { backgroundColor: '#FEE2E2' }]}>
-                  <Heart size={20} color="#EF4444" />
-                </View>
-                <Text style={v_d81136.mgmtTitleCompact}>{v_8d41d7('home.health_analysis')}</Text>
-                <Text style={v_d81136.mgmtSubCompact} numberOfLines={2}>{v_8d41d7('home.comprehensive_health_check')}</Text>
-              </TouchableOpacity>
-              )}
-              <TouchableOpacity style={[v_d81136.managementCard, { width: v_597fae }]} onPress={v_74d6ea} activeOpacity={0.8}>
-                <View style={[v_d81136.mgmtIconWrapSm, { backgroundColor: '#DBEAFE' }]}>
-                  <Droplet size={20} color="#3B82F6" />
-                </View>
-                <Text style={v_d81136.mgmtTitleCompact}>{v_8d41d7('home.skin_analysis')}</Text>
-                <Text style={v_d81136.mgmtSubCompact} numberOfLines={2}>
-                  {v_326be8.OS === 'ios' ? v_8d41d7('home.ai_skin_diagnosis_ios') : v_8d41d7('home.ai_skin_diagnosis')}
-                </Text>
-              </TouchableOpacity>
-            </View>
             {}
-            <TouchableOpacity style={[v_d81136.aiHintyBanner, { marginTop: v_66f2f8 }]} onPress={v_0764b8} activeOpacity={0.85}>
+            <TouchableOpacity style={v_d81136.aiHintyBanner} onPress={v_0764b8} activeOpacity={0.85}>
               <LinearGradient
                 colors={['#F7F5FF', '#EEF2FF', '#F8F0FF']}
                 start={{ x: 0, y: 0 }}
@@ -1003,6 +982,28 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
                 </View>
               </LinearGradient>
             </TouchableOpacity>
+
+            <View style={[v_d81136.managementRow, { marginTop: v_66f2f8 }]}>
+              {}
+              {!v_9d6425() && (
+              <TouchableOpacity style={[v_d81136.managementCard, { width: v_597fae }]} onPress={v_ae6f36} activeOpacity={0.8}>
+                <View style={[v_d81136.mgmtIconWrapSm, { backgroundColor: '#FEE2E2' }]}>
+                  <Heart size={20} color="#EF4444" />
+                </View>
+                <Text style={v_d81136.mgmtTitleCompact}>{v_8d41d7('home.health_analysis')}</Text>
+                <Text style={v_d81136.mgmtSubCompact} numberOfLines={2}>{v_8d41d7('home.comprehensive_health_check')}</Text>
+              </TouchableOpacity>
+              )}
+              <TouchableOpacity style={[v_d81136.managementCard, { width: v_597fae }]} onPress={v_74d6ea} activeOpacity={0.8}>
+                <View style={[v_d81136.mgmtIconWrapSm, { backgroundColor: '#DBEAFE' }]}>
+                  <Droplet size={20} color="#3B82F6" />
+                </View>
+                <Text style={v_d81136.mgmtTitleCompact}>{v_8d41d7('home.skin_analysis')}</Text>
+                <Text style={v_d81136.mgmtSubCompact} numberOfLines={2}>
+                  {v_326be8.OS === 'ios' ? v_8d41d7('home.ai_skin_diagnosis_ios') : v_8d41d7('home.ai_skin_diagnosis')}
+                </Text>
+              </TouchableOpacity>
+            </View>
 
             {}
             {(!v_34f540() || v_2536ed()) && (
