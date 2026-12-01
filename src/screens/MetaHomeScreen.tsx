@@ -31,7 +31,6 @@ import {
   v_7ebf51,
   v_4ce80f,
   v_56d16a,
-  v_143e48,
   v_e4f0c5,
   v_3e7a50,
   v_c940dd,
@@ -979,29 +978,31 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
               </TouchableOpacity>
             </View>
             {}
-            <TouchableOpacity style={[v_d81136.aiHintyCompact, { marginTop: v_66f2f8 }]} onPress={v_0764b8} activeOpacity={0.85}>
-              <LinearGradient
-                colors={['#615FFF', '#AD46FF']}
-                start={{ x: 0, y: 0.5 }}
-                end={{ x: 1, y: 0.5 }}
-                style={v_d81136.aiHintyCompactGradient}
-              >
-                <View style={v_d81136.aiHintyCompactIcon}>
-                  <MessageCircle size={18} color="#FFFFFF" />
+            <TouchableOpacity style={[v_d81136.aiHintyBanner, { marginTop: v_66f2f8 }]} onPress={v_0764b8} activeOpacity={0.85}>
+              <View style={v_d81136.aiHintyBannerBody}>
+                <View style={v_d81136.aiHintyBannerTextCol}>
+                  <View style={v_d81136.aiHintyBannerTitleRow}>
+                    <Text style={v_d81136.aiHintyBannerTitle} numberOfLines={1}>{v_8d41d7('home.ai_hinty_health_checkup')}</Text>
+                    <View style={v_d81136.aiHintyBannerBadge}>
+                      <Text style={v_d81136.aiHintyBannerBadgeText}>{v_8d41d7('home.ai_hinty_banner_badge', { defaultValue: 'AI 상담' })}</Text>
+                    </View>
+                  </View>
+                  <Text style={v_d81136.aiHintyBannerSub} numberOfLines={2}>
+                    {v_8d41d7('home.ai_hinty_banner_sub', { defaultValue: '건강 질문하고 ' })}
+                    <Text style={v_d81136.aiHintyBannerSubAccent}>{v_8d41d7('home.ai_hinty_banner_sub_accent', { defaultValue: '맞춤 상담' })}</Text>
+                    {v_8d41d7('home.ai_hinty_banner_sub_tail', { defaultValue: ' 받아보세요' })}
+                  </Text>
                 </View>
-                <View style={v_d81136.aiHintyCompactText}>
-                  <Text style={v_d81136.aiHintyCompactTitle} numberOfLines={1}>{v_8d41d7('home.ai_hinty_health_checkup')}</Text>
-                  <Text style={v_d81136.aiHintyCompactDesc} numberOfLines={1}>{v_8d41d7('home.ai_hinty_start')}</Text>
-                </View>
-                <ChevronRight size={18} color="rgba(255,255,255,0.85)" />
-              </LinearGradient>
+                <Image source={v_103040} style={v_d81136.aiHintyBannerImage} resizeMode="contain" />
+              </View>
             </TouchableOpacity>
 
             {}
-            {!v_34f540() && (
+            {(!v_34f540() || v_2536ed()) && (
             <View style={[v_d81136.managementRow, { marginTop: v_66f2f8 }]}>
+              {!v_34f540() && (
               <TouchableOpacity
-                style={[v_d81136.managementCard, v_d81136.managementCardFull]}
+                style={[v_d81136.managementCard, { width: v_597fae }]}
                 onPress={v_e6d488}
                 activeOpacity={0.8}
               >
@@ -1011,14 +1012,10 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
                 <Text style={v_d81136.mgmtTitleCompact}>{v_8d41d7('home.nhis_checkup')}</Text>
                 <Text style={v_d81136.mgmtSubCompact} numberOfLines={2}>{v_8d41d7('home.nhis_checkup_desc')}</Text>
               </TouchableOpacity>
-            </View>
-            )}
-
-            {}
-            {v_2536ed() && (
-            <View style={[v_d81136.managementRow, { marginTop: v_66f2f8 }]}>
+              )}
+              {v_2536ed() && (
               <TouchableOpacity
-                style={[v_d81136.managementCard, v_d81136.managementCardFull]}
+                style={[v_d81136.managementCard, { width: v_597fae }]}
                 onPress={v_6a7c83}
                 activeOpacity={0.8}
               >
@@ -1028,34 +1025,10 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
                 <Text style={v_d81136.mgmtTitleCompact}>{v_8d41d7('home.meds_title', { defaultValue: '내 복용약' })}</Text>
                 <Text style={v_d81136.mgmtSubCompact} numberOfLines={2}>{v_8d41d7('home.meds_desc', { defaultValue: '처방·복용약 참고 (의료 자문 아님)' })}</Text>
               </TouchableOpacity>
+              )}
             </View>
             )}
           </View>
-
-          {}
-          {false && (
-            <View style={v_d81136.section}>
-              <TouchableOpacity style={v_d81136.offerwallBanner} onPress={v_a2c2c9} activeOpacity={0.85}>
-                <LinearGradient
-                  colors={['#4C1D95', '#7C3AED', '#A78BFA']}
-                  start={{ x: 0, y: 0.5 }}
-                  end={{ x: 1, y: 0.5 }}
-                  style={v_d81136.offerwallBannerGradient}
-                >
-                  <View style={v_d81136.offerwallBannerIcon}>
-                    <Coins size={20} color="#FFFFFF" />
-                  </View>
-                  <View style={v_d81136.offerwallBannerText}>
-                    <Text style={v_d81136.offerwallBannerTitle}>{v_8d41d7('profile.offerwall')}</Text>
-                    <Text style={v_d81136.offerwallBannerSub} numberOfLines={1}>
-                      {v_8d41d7('home.offerwall_banner_sub', { defaultValue: '미션 참여하고 포인트 받기' })}
-                    </Text>
-                  </View>
-                  <ChevronRight size={18} color="rgba(255,255,255,0.85)" />
-                </LinearGradient>
-              </TouchableOpacity>
-            </View>
-          )}
 
           {}
           <View style={v_d81136.section}>
@@ -1315,6 +1288,31 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
 
           <ShopCarousel />
 
+          {}
+          {false && (
+            <View style={v_d81136.section}>
+              <TouchableOpacity style={v_d81136.offerwallBanner} onPress={v_a2c2c9} activeOpacity={0.85}>
+                <LinearGradient
+                  colors={['#4C1D95', '#7C3AED', '#A78BFA']}
+                  start={{ x: 0, y: 0.5 }}
+                  end={{ x: 1, y: 0.5 }}
+                  style={v_d81136.offerwallBannerGradient}
+                >
+                  <View style={v_d81136.offerwallBannerIcon}>
+                    <Coins size={20} color="#FFFFFF" />
+                  </View>
+                  <View style={v_d81136.offerwallBannerText}>
+                    <Text style={v_d81136.offerwallBannerTitle}>{v_8d41d7('profile.offerwall')}</Text>
+                    <Text style={v_d81136.offerwallBannerSub} numberOfLines={1}>
+                      {v_8d41d7('home.offerwall_banner_sub', { defaultValue: '미션 참여하고 포인트 받기' })}
+                    </Text>
+                  </View>
+                  <ChevronRight size={18} color="rgba(255,255,255,0.85)" />
+                </LinearGradient>
+              </TouchableOpacity>
+            </View>
+          )}
+
         </SafeScrollView>
       </SafeView>
       <UpdateOverlay visible={v_24a76a} progress={v_a63fde} />
@@ -1439,9 +1437,6 @@ const v_d81136 = v_472849.create({
     borderWidth: 1,
     borderColor: v_1bfbd0.borderLight,
   },
-  managementCardFull: {
-    flex: 1,
-  },
   mgmtIconWrapSm: {
     width: 36,
     height: 36,
@@ -1462,39 +1457,64 @@ const v_d81136 = v_472849.create({
     marginTop: 4,
     lineHeight: 15,
   },
-  aiHintyCompact: {
-    borderRadius: 12,
-    overflow: 'hidden',
+  aiHintyBanner: {
+    backgroundColor: '#FFFFFF',
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: '#DCE3F5',
+    paddingVertical: 14,
+    paddingHorizontal: 16,
+    shadowColor: '#B6C0DE',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.12,
+    shadowRadius: 10,
+    elevation: 3,
   },
-  aiHintyCompactGradient: {
+  aiHintyBannerBody: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: 12,
-    paddingHorizontal: 14,
-    gap: 10,
+    gap: 12,
   },
-  aiHintyCompactIcon: {
-    width: 36,
-    height: 36,
-    borderRadius: 10,
-    backgroundColor: 'rgba(255,255,255,0.2)',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  aiHintyCompactText: {
+  aiHintyBannerTextCol: {
     flex: 1,
     minWidth: 0,
   },
-  aiHintyCompactTitle: {
-    fontSize: 14,
-    fontFamily: v_843035.semibold,
-    color: '#FFFFFF',
+  aiHintyBannerTitleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    flexWrap: 'wrap',
   },
-  aiHintyCompactDesc: {
+  aiHintyBannerTitle: {
+    fontSize: 16,
+    fontFamily: v_843035.bold,
+    color: '#1F2937',
+  },
+  aiHintyBannerBadge: {
+    backgroundColor: '#EEF2F8',
+    borderRadius: 999,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+  },
+  aiHintyBannerBadgeText: {
     fontSize: 11,
+    fontFamily: v_843035.medium,
+    color: '#6B7280',
+  },
+  aiHintyBannerSub: {
+    marginTop: 6,
+    fontSize: 13,
     fontFamily: v_843035.regular,
-    color: 'rgba(255,255,255,0.85)',
-    marginTop: 2,
+    color: '#9CA3AF',
+    lineHeight: 18,
+  },
+  aiHintyBannerSubAccent: {
+    fontFamily: v_843035.semibold,
+    color: '#4A72FF',
+  },
+  aiHintyBannerImage: {
+    width: 64,
+    height: 72,
   },
   offerwallBanner: {
     borderRadius: 14,
