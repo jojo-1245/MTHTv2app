@@ -1063,6 +1063,8 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
           {}
           <View style={[v_d81136.section, v_d81136.attendanceSection]}>
             <Text style={v_d81136.sectionTitle}>{v_8d41d7('home.attendance_check')}</Text>
+            {}
+            {false && (
             <Image
               source={v_cf375b}
               style={[
@@ -1072,6 +1074,7 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
               resizeMode="contain"
               pointerEvents="none"
             />
+            )}
             {}
             <View style={v_d81136.attendanceOpen}>
               <View style={v_d81136.attendanceBody}>
@@ -1082,16 +1085,31 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
                     end={{ x: 1, y: 1 }}
                     style={v_d81136.attendanceHeroGradient}
                   >
-                    <Text style={v_d81136.attendanceHeroTitle}>{v_8d41d7('home.daily_attendance_coins')}</Text>
-                    <View style={v_d81136.attendanceHeroValueRow}>
-                      <Text style={v_d81136.attendanceHeroValue}>{v_f2fb87}</Text>
-                      <Text style={v_d81136.attendanceHeroGoal}>
-                        / {v_b43899}
-                        <Text style={v_d81136.attendanceHeroGoalUnit}>
-                          {v_8d41d7('home.days_unit', { defaultValue: '일' })}
-                        </Text>
+                    <View style={v_d81136.attendanceHeroMain}>
+                      <Text style={v_d81136.attendanceHeroTitle}>{v_8d41d7('home.daily_attendance_coins')}</Text>
+                      <Text style={v_d81136.attendanceHeroSub}>
+                        {v_8d41d7('home.attendance_reward_prefix')}
+                        <Text style={v_d81136.attendanceHeroSubAccent}>+{v_55087c} MTHT</Text>
+                        {v_8d41d7('home.attendance_reward_suffix')}
                       </Text>
+                      <View style={v_d81136.attendanceHeroValueRow}>
+                        <Text style={v_d81136.attendanceHeroValue}>{v_f2fb87}</Text>
+                        <Text style={v_d81136.attendanceHeroGoal}>
+                          / {v_b43899}
+                          <Text style={v_d81136.attendanceHeroGoalUnit}>
+                            {v_8d41d7('home.days_unit', { defaultValue: '일' })}
+                          </Text>
+                        </Text>
+                      </View>
                     </View>
+                    <Image
+                      source={v_cf375b}
+                      style={[
+                        v_d81136.attendanceStampInBanner,
+                        v_74891a && v_d81136.attendanceStampInBannerDone,
+                      ]}
+                      resizeMode="contain"
+                    />
                   </LinearGradient>
                 </View>
 
@@ -1142,13 +1160,14 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
                   onPress={v_d0c5d7}
                   disabled={v_74891a || v_1f7868}
                 />
+                {}
+                {false && (
+                <>
                 <Text style={v_d81136.attendanceBtnHint}>
                   {v_8d41d7('home.attendance_reward_prefix')}
                   <Text style={v_d81136.attendanceBtnHintAccent}>+{v_55087c} MTHT</Text>
                   {v_8d41d7('home.attendance_reward_suffix')}
                 </Text>
-                {}
-                {false && (
                 <View style={v_d81136.attendanceBonusRow}>
                   <Coins size={14} color="#615FFF" />
                   <Text style={v_d81136.attendanceBonus}>
@@ -1157,6 +1176,7 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
                     {v_8d41d7('home.attendance_bonus_suffix')}
                   </Text>
                 </View>
+                </>
                 )}
               </View>
             </View>
@@ -1815,15 +1835,31 @@ const v_d81136 = v_472849.create({
     width: '100%',
   },
   attendanceHeroGradient: {
+    flexDirection: 'row',
+    alignItems: 'center',
     paddingVertical: 14,
     paddingHorizontal: 16,
-    paddingRight: 96,
+    gap: 8,
+  },
+  attendanceHeroMain: {
+    flex: 1,
+    minWidth: 0,
   },
   attendanceHeroTitle: {
     fontSize: 16,
     fontFamily: v_843035.bold,
     color: '#1F2937',
-    marginBottom: 6,
+    marginBottom: 4,
+  },
+  attendanceHeroSub: {
+    fontSize: 13,
+    fontFamily: v_843035.regular,
+    color: '#6B7280',
+    marginBottom: 8,
+  },
+  attendanceHeroSubAccent: {
+    fontFamily: v_843035.bold,
+    color: '#615FFF',
   },
   attendanceHeroValueRow: {
     flexDirection: 'row',
@@ -1857,6 +1893,16 @@ const v_d81136 = v_472849.create({
     fontSize: 14,
     fontFamily: v_843035.regular,
     color: '#9CA3AF',
+  },
+  attendanceStampInBanner: {
+    width: 78,
+    height: 78,
+    opacity: 0.92,
+    transform: [{ rotate: '-12deg' }],
+  },
+  attendanceStampInBannerDone: {
+    opacity: 1,
+    transform: [{ rotate: '-16deg' }, { scale: 1.04 }],
   },
   attendanceHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 16 },
   attendanceHeaderText: { flex: 1, paddingRight: 72 },
