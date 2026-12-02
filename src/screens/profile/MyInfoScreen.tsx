@@ -20,7 +20,7 @@ import { v_c2fdd1 } from '../../components/wallet/Dialog';
 import type { v_8ad91b } from '../../navigation';
 import { v_a0daa8 } from '../../navigation';
 import { v_7ef860, v_4b3c9f, type v_2c95cc } from '../../services';
-import { v_0e72e5 } from '../../services/pointClickOfferwall';
+import { v_0e72e5, v_13f446 } from '../../services/pointClickOfferwall';
 import { v_998b9d } from '../../utils/authErrorHandler';
 import { v_e4a763 } from '../../utils/env';
 import { v_3d4e28, v_d752db } from '../../utils/appVersion';
@@ -149,8 +149,11 @@ const MyInfoScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
     ];
 
   const v_81049d = v_0dea6d.filter((v_8c0b26) => {
+    if (v_8c0b26.id === 'offerwall') {
 
-    if (v_8c0b26.id === 'offerwall') return false;
+      if (!v_13f446()) return false;
+      if (v_160272) return false;
+    }
     if (v_8c0b26.id === 'consent' && v_160272) return false;
     return true;
   });
