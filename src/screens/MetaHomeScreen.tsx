@@ -1209,8 +1209,9 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
                       {}
                       <Coins
                         size={18}
-                        color={v_26dce6 ? '#FACC15' : v_ddef54 ? '#D97706' : '#9CA3AF'}
-                        fill={v_26dce6 ? '#FACC15' : v_ddef54 ? '#F59E0B' : 'none'}
+                        color={v_26dce6 ? '#B45309' : v_ddef54 ? '#92400E' : '#9CA3AF'}
+                        fill={v_26dce6 ? '#FACC15' : v_ddef54 ? '#FBBF24' : 'none'}
+                        strokeWidth={2}
                       />
                     </View>
                     <Text style={v_d81136.stepOpenMilestoneSteps} numberOfLines={1}>
