@@ -218,7 +218,7 @@ const v_9c75ed = [
   require('../../assets/images/product/yucod_03.png'),
 ];
 const v_def560 = require('../../assets/images/symbol_hint_brown.png');
-const v_7f4ebd = require('../../assets/images/step_mascot_hinty.jpg');
+const v_60130c = require('../../assets/images/step_mascot_section_bg.jpg');
 
 const { width: v_0d9f50 } = v_700696.get('window');
 const v_66f2f8 = 12;
@@ -1138,7 +1138,13 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
           </View>
 
           {}
-          <View style={v_d81136.section}>
+          <View style={[v_d81136.section, v_d81136.stepOpenSection]}>
+            <Image
+              source={v_60130c}
+              style={v_d81136.stepOpenSectionBgImage}
+              resizeMode="contain"
+              pointerEvents="none"
+            />
             <View style={v_d81136.stepOpenHeader}>
               <Text style={[v_d81136.sectionTitle, v_d81136.stepOpenTitle]}>{v_8d41d7('home.today_steps')}</Text>
               {v_661d5c && (
@@ -1159,16 +1165,11 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
               )}
             </View>
             <View style={v_d81136.stepOpenValueRow}>
-              <View style={v_d81136.stepOpenValueTextCol}>
-                <Text style={v_d81136.stepOpenValue}>{v_dc679a.toLocaleString()}</Text>
-                <Text style={v_d81136.stepOpenGoal}>
-                  / {v_c19e2d.toLocaleString()}
-                  <Text style={v_d81136.stepOpenGoalUnit}> {v_8d41d7('home.steps_unit')}</Text>
-                </Text>
-              </View>
-              <View style={v_d81136.stepOpenDecor} pointerEvents="none">
-                <Image source={v_7f4ebd} style={v_d81136.stepOpenDecorImage} resizeMode="contain" />
-              </View>
+              <Text style={v_d81136.stepOpenValue}>{v_dc679a.toLocaleString()}</Text>
+              <Text style={v_d81136.stepOpenGoal}>
+                / {v_c19e2d.toLocaleString()}
+                <Text style={v_d81136.stepOpenGoalUnit}> {v_8d41d7('home.steps_unit')}</Text>
+              </Text>
             </View>
             {}
             <View style={v_d81136.stepOpenProgressTrack}>
@@ -1783,11 +1784,25 @@ const v_d81136 = v_472849.create({
   attendanceBonusRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, letterSpacing: -0.5 },
   attendanceBonus: { fontSize: v_ef658a.medium, color: '#6B7280', letterSpacing: -0.5 },
   attendanceBonusHighlight: { fontFamily: v_843035.bold, color: '#615FFF' },
+  stepOpenSection: {
+    position: 'relative',
+    overflow: 'visible',
+  },
+  stepOpenSectionBgImage: {
+    position: 'absolute',
+    right: -8,
+    top: 8,
+    width: 148,
+    height: 148,
+    opacity: 0.92,
+    zIndex: 0,
+  },
   stepOpenHeader: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     marginBottom: v_9b1a04.medium,
+    zIndex: 1,
   },
   stepOpenTitle: {
     marginBottom: 0,
@@ -1799,21 +1814,17 @@ const v_d81136 = v_472849.create({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: '#F3F4F6',
+    zIndex: 1,
   },
   stepOpenValueRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    marginBottom: 12,
-    minHeight: 64,
-  },
-  stepOpenValueTextCol: {
-    flex: 1,
-    minWidth: 0,
     flexDirection: 'row',
     alignItems: 'baseline',
     flexWrap: 'wrap',
     gap: 8,
+    marginBottom: 12,
+    paddingRight: 120,
+    minHeight: 56,
+    zIndex: 1,
   },
   stepOpenValue: {
     fontSize: 44,
@@ -1832,23 +1843,13 @@ const v_d81136 = v_472849.create({
     fontFamily: v_843035.regular,
     color: '#9CA3AF',
   },
-  stepOpenDecor: {
-    width: 84,
-    height: 72,
-    marginLeft: 4,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  stepOpenDecorImage: {
-    width: 84,
-    height: 72,
-  },
   stepOpenProgressTrack: {
     height: 6,
     borderRadius: 999,
     backgroundColor: '#E5E7EB',
     overflow: 'hidden',
     marginBottom: 16,
+    zIndex: 1,
   },
   stepOpenProgressFill: {
     height: '100%',
@@ -1859,6 +1860,7 @@ const v_d81136 = v_472849.create({
     flexDirection: 'row',
     gap: 10,
     paddingRight: v_ff4e8b,
+    zIndex: 1,
   },
   stepOpenMilestone: {
     width: 76,
