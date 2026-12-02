@@ -1114,7 +1114,7 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
           {}
           <View style={v_d81136.section}>
             <View style={v_d81136.stepOpenHeader}>
-              <Text style={v_d81136.stepOpenLabel}>{v_8d41d7('home.today_steps')}</Text>
+              <Text style={[v_d81136.sectionTitle, v_d81136.stepOpenTitle]}>{v_8d41d7('home.today_steps')}</Text>
               {v_661d5c && (
                 <View style={v_d81136.stepOpenNotif}>
                   {v_092595 ? (
@@ -1754,12 +1754,10 @@ const v_d81136 = v_472849.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginBottom: 4,
+    marginBottom: v_9b1a04.medium,
   },
-  stepOpenLabel: {
-    fontSize: 14,
-    fontFamily: v_843035.medium,
-    color: '#6B7280',
+  stepOpenTitle: {
+    marginBottom: 0,
   },
   stepOpenNotif: {
     transform: [{ scale: 0.9 }],
