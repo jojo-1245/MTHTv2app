@@ -1,12 +1,16 @@
 
 
 import { v_326be8 } from 'rcmrninabrnb';
-import v_ebba42, {
-  v_29536b,
-  v_a23081,
-  v_6f6da6,
-  v_54fae1,
-} from 'mbbgvwchnlgdjovshfkutboodeoyky';
+
+type GoogleMobileAdsLib = typeof import('react-native-google-mobile-ads');
+let v_cb887c = null;
+function v_634a95(): GoogleMobileAdsLib {
+  if (!v_cb887c) {
+
+    v_cb887c = require('mbbgvwchnlgdjovshfkutboodeoyky') as GoogleMobileAdsLib;
+  }
+  return v_cb887c;
+}
 
 const v_7f529f = '982891864';
 
@@ -20,6 +24,7 @@ export async function v_b357c3(): Promise<void> {
     return;
   }
   try {
+    const v_ebba42 = v_634a95().default;
     await v_ebba42().initialize();
     v_4b1843 = true;
     if (__DEV__) {
@@ -40,6 +45,7 @@ export function v_8e174f(
     return;
   }
 
+  const { RewardedAd: v_29536b, RewardedAdEventType: v_a23081, AdEventType: v_6f6da6, TestIds: v_54fae1 } = v_634a95();
   const v_61418d = __DEV__ ? v_54fae1.REWARDED : v_7f529f;
   const v_c59680 = v_29536b.createForAdRequest(v_61418d, {});
 

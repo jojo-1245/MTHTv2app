@@ -7,10 +7,23 @@
 	objects = {
 
 		13B07FBF1A68108700A75B9A  = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A ; };
+		172A5C4C997FCF275F1F98E5  = {isa = PBXBuildFile; productRef = 0AC2535A7B53690A2C985E5E ; };
 		23740B0902482D7880C59265  = {isa = PBXBuildFile; fileRef = E092C8FF6AE7F68DD9C4C8C0 ; };
+		281131A412E0285D7CAE594A  = {isa = PBXBuildFile; productRef = B0B511569136B7ED0067C507 ; };
+		2955C9EF2E3F1BE672F1E089  = {isa = PBXBuildFile; productRef = 67CBEC19DC9DFCB5DA5E07BF ; };
 		3E461D99554A48A4959DE609  = {isa = PBXBuildFile; fileRef = AA286B85B6C04FC6940260E9 ; };
+		41EAF9F3E6D52C6FEC634AFA  = {isa = PBXBuildFile; productRef = C70EFDE1E390D5130DCA927D ; };
+		488FD385F37E9A563D4A34BA  = {isa = PBXBuildFile; productRef = D263C67D2BCBB02BD55D74AF ; };
+		738779B078FD2E161CEB0B1E  = {isa = PBXBuildFile; productRef = B6017C7618AC105AD8058FE2 ; };
+		7B239C93B95AA301E71857A8  = {isa = PBXBuildFile; productRef = 205B46F4AF3BB1697CDD1F94 ; };
+		7D621FFA672B6049E8ECDA0D  = {isa = PBXBuildFile; fileRef = FD6A298B76B10D50827CEC6B ; };
 		85F1F6FED386BD75262B5796  = {isa = PBXBuildFile; fileRef = CDE2177B8D0178288F940034 ; };
+		8968158418A0BB9FA952A78C  = {isa = PBXBuildFile; productRef = 8D7536BF0B82E0E807FC3AE5 ; };
+		A15BD125E1FEA7444B1F2E60  = {isa = PBXBuildFile; productRef = 16CF70DC671A5E40F37D6157 ; };
+		A37390E43E60DD2BF96878E8  = {isa = PBXBuildFile; productRef = 44A0D97ADEB22610ED0DDC32 ; };
 		BB2F792D24A3F905000567C9  = {isa = PBXBuildFile; fileRef = BB2F792C24A3F905000567C9 ; };
+		CBD60E96872B53E32F902491  = {isa = PBXBuildFile; fileRef = B95504DAA9B6660335B6814F ; };
+		E3117C7CC0054DC369BCD55D  = {isa = PBXBuildFile; productRef = 4674842655ED9EBDF2507E17 ; };
 		EBF17A062BE9CCEF527FC967  = {isa = PBXBuildFile; fileRef = 5603CC82A4DDDEBEFC2D673E ; };
 		F11748422D0307B40044C1D9  = {isa = PBXBuildFile; fileRef = F11748412D0307B40044C1D9 ; };
 
@@ -20,6 +33,7 @@
 		4AC6F14FE8B05651CCF9A9A8  = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-MetaHint.debug.xcconfig"; path = "Target Support Files/Pods-MetaHint/Pods-MetaHint.debug.xcconfig"; sourceTree = "<group>"; };
 		5603CC82A4DDDEBEFC2D673E  = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-MetaHint.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		AA286B85B6C04FC6940260E9  = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = SplashScreen.storyboard; path = MetaHint/SplashScreen.storyboard; sourceTree = "<group>"; };
+		B95504DAA9B6660335B6814F  = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; name = PointClickOfferwallModule.m; path = MetaHint/PointClickOfferwallModule.m; sourceTree = "<group>"; };
 		BB2F792C24A3F905000567C9  = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Expo.plist; sourceTree = "<group>"; };
 		CDE2177B8D0178288F940034  = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-MetaHint/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
 		E092C8FF6AE7F68DD9C4C8C0  = {isa = PBXFileReference; includeInIndex = 1; name = PrivacyInfo.xcprivacy; path = MetaHint/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
@@ -27,12 +41,24 @@
 		ED297162215061F000B7C4FE  = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 		F11748412D0307B40044C1D9  = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = MetaHint/AppDelegate.swift; sourceTree = "<group>"; };
 		F11748442D0722820044C1D9  = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = "MetaHint-Bridging-Header.h"; path = "MetaHint/MetaHint-Bridging-Header.h"; sourceTree = "<group>"; };
+		FD6A298B76B10D50827CEC6B  = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = PointClickOfferwallModule.swift; path = MetaHint/PointClickOfferwallModule.swift; sourceTree = "<group>"; };
 
 		13B07F8C1A680F5B00A75B9A  = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				EBF17A062BE9CCEF527FC967 ,
+				738779B078FD2E161CEB0B1E ,
+				A37390E43E60DD2BF96878E8 ,
+				8968158418A0BB9FA952A78C ,
+				41EAF9F3E6D52C6FEC634AFA ,
+				7B239C93B95AA301E71857A8 ,
+				281131A412E0285D7CAE594A ,
+				A15BD125E1FEA7444B1F2E60 ,
+				E3117C7CC0054DC369BCD55D ,
+				172A5C4C997FCF275F1F98E5 ,
+				488FD385F37E9A563D4A34BA ,
+				2955C9EF2E3F1BE672F1E089 ,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -47,6 +73,8 @@
 				13B07FB61A68108700A75B9A ,
 				AA286B85B6C04FC6940260E9 ,
 				E092C8FF6AE7F68DD9C4C8C0 ,
+				FD6A298B76B10D50827CEC6B ,
+				B95504DAA9B6660335B6814F ,
 			);
 			name = MetaHint;
 			sourceTree = "<group>";
@@ -139,13 +167,25 @@
 				800E24972A6A228C8D4807E9 ,
 				83A40230FE1CE9901122825C ,
 				0CC440200B011286DCA5913A ,
-				C27A57C25DF686B2EC9B1C46 ,
 			);
 			buildRules = (
 			);
 			dependencies = (
 			);
 			name = MetaHint;
+			packageProductDependencies = (
+				B6017C7618AC105AD8058FE2 ,
+				44A0D97ADEB22610ED0DDC32 ,
+				8D7536BF0B82E0E807FC3AE5 ,
+				C70EFDE1E390D5130DCA927D ,
+				205B46F4AF3BB1697CDD1F94 ,
+				B0B511569136B7ED0067C507 ,
+				16CF70DC671A5E40F37D6157 ,
+				4674842655ED9EBDF2507E17 ,
+				0AC2535A7B53690A2C985E5E ,
+				D263C67D2BCBB02BD55D74AF ,
+				67CBEC19DC9DFCB5DA5E07BF ,
+			);
 			productName = MetaHint;
 			productReference = 13B07F961A680F5B00A75B9A ;
 			productType = "com.apple.product-type.application";
@@ -172,6 +212,18 @@
 				Base,
 			);
 			mainGroup = 83CBB9F61A601CBA00E9B192;
+			packageReferences = (
+				BBE6BD0181E7308C701C1DA3 ,
+				4F76AE942A1E7ADE20768360 ,
+				4EFA66442DE2E93EDBEAC19D ,
+				4B5DEE9600DD8425301FE59D ,
+				29EB593F0E22F8C9A517AB82 ,
+				F4981AE1AE7B07E6125EEF1C ,
+				DE86B8F5120CF5345134D99B ,
+				12FAAB5B2DCB8C3668A58DDB ,
+				9AA19A7D9F232DED2851F190 ,
+				6E9FF63B2A68D6FAEF0E6AC1 ,
+			);
 			productRefGroup = 83CBBA001A601CBA00E9B192 ;
 			projectDirPath = "";
 			projectRoot = "";
@@ -258,6 +310,7 @@
 				"${PODS_CONFIGURATION_BUILD_DIR}/PromisesObjC/FBLPromises_Privacy.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/nanopb/nanopb_Privacy.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/AppAuth/AppAuthCore_Privacy.bundle",
+				"${PODS_CONFIGURATION_BUILD_DIR}/AppsFlyerFramework/AppsFlyerLib_Privacy.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/EXApplication/ExpoApplication_privacy.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/EXConstants/EXConstants.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/EXConstants/ExpoConstants_privacy.bundle",
@@ -271,9 +324,14 @@
 				"${PODS_CONFIGURATION_BUILD_DIR}/FirebaseMessaging/FirebaseMessaging_Privacy.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/GTMAppAuth/GTMAppAuth_Privacy.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/GTMSessionFetcher/GTMSessionFetcher_Core_Privacy.bundle",
-				"${PODS_CONFIGURATION_BUILD_DIR}/Google-Mobile-Ads-SDK/GoogleMobileAdsResources.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/GoogleSignIn/GoogleSignIn.bundle",
-				"${PODS_CONFIGURATION_BUILD_DIR}/GoogleUserMessagingPlatform/UserMessagingPlatformResources.bundle",
+				"${PODS_CONFIGURATION_BUILD_DIR}/GoogleToolboxForMac/GoogleToolboxForMac_Privacy.bundle",
+				"${PODS_CONFIGURATION_BUILD_DIR}/GoogleToolboxForMac/GoogleToolboxForMac_Logger_Privacy.bundle",
+				"${PODS_CONFIGURATION_BUILD_DIR}/MLKitTextRecognition/LatinOCRResources.bundle",
+				"${PODS_CONFIGURATION_BUILD_DIR}/MLKitTextRecognitionChinese/ChineseOCRResources.bundle",
+				"${PODS_CONFIGURATION_BUILD_DIR}/MLKitTextRecognitionDevanagari/DevanagariOCRResources.bundle",
+				"${PODS_CONFIGURATION_BUILD_DIR}/MLKitTextRecognitionJapanese/JapaneseOCRResources.bundle",
+				"${PODS_CONFIGURATION_BUILD_DIR}/MLKitTextRecognitionKorean/KoreanOCRResources.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/RNCAsyncStorage/RNCAsyncStorage_resources.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/RNDeviceInfo/RNDeviceInfoPrivacyInfo.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/RNSVG/RNSVGFilters.bundle",
@@ -295,6 +353,7 @@
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/FBLPromises_Privacy.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/nanopb_Privacy.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/AppAuthCore_Privacy.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/AppsFlyerLib_Privacy.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/ExpoApplication_privacy.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/EXConstants.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/ExpoConstants_privacy.bundle",
@@ -308,9 +367,14 @@
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/FirebaseMessaging_Privacy.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GTMAppAuth_Privacy.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GTMSessionFetcher_Core_Privacy.bundle",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleMobileAdsResources.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleSignIn.bundle",
-				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/UserMessagingPlatformResources.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleToolboxForMac_Privacy.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleToolboxForMac_Logger_Privacy.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/LatinOCRResources.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/ChineseOCRResources.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/DevanagariOCRResources.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/JapaneseOCRResources.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/KoreanOCRResources.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/RNCAsyncStorage_resources.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/RNDeviceInfoPrivacyInfo.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/RNSVGFilters.bundle",
@@ -376,19 +440,6 @@
 			shellPath = /bin/sh;
 			shellScript = "# This script configures Expo modules and generates the modules provider file.\nbash -l -c \"./Pods/Target\\ Support\\ Files/Pods-MetaHint/expo-configure-project.sh\"\n";
 		};
-		C27A57C25DF686B2EC9B1C46  = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-				"$(BUILT_PRODUCTS_DIR)/$(INFOPLIST_PATH)",
-			);
-			name = "[CP-User] [RNGoogleMobileAds] Configuration";
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "#!/usr/bin/env bash\n#\n# Copyright (c) 2016-present Invertase Limited & Contributors\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this library except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#   http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n#\n\n##########################################################################\n##########################################################################\n#\n#  NOTE THAT IF YOU CHANGE THIS FILE YOU MUST RUN pod install AFTERWARDS\n#\n#  This file is installed as an Xcode build script in the project file\n#  by cocoapods, and you will not see your changes until you pod install\n#\n##########################################################################\n##########################################################################\n\nset -e\n\n_MAX_LOOKUPS=2;\n_SEARCH_RESULT=''\n_RN_ROOT_EXISTS=''\n_CURRENT_LOOKUPS=1\n_PROJECT_ABBREVIATION=\"RNGoogleMobileAds\"\n_JSON_ROOT=\"'react-native-google-mobile-ads'\"\n_JSON_FILE_NAME='app.json'\n_JSON_OUTPUT_BASE64='e30=' # { }\n_CURRENT_SEARCH_DIR=${PROJECT_DIR}\n_PLIST_BUDDY=/usr/libexec/PlistBuddy\n_TARGET_PLIST=\"${BUILT_PRODUCTS_DIR}/${INFOPLIST_PATH}\"\n_DSYM_PLIST=\"${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Info.plist\"\n_PACKAGE_JSON_NAME='package.json'\n\n# plist arrays\n_PLIST_ENTRY_KEYS=()\n_PLIST_ENTRY_TYPES=()\n_PLIST_ENTRY_VALUES=()\n\nfunction setPlistValue {\n  echo \"info:      setting plist entry '$1' of type '$2' in file '$4'\"\n  ${_PLIST_BUDDY} -c \"Add :$1 $2 '$3'\" $4 || echo \"info:      '$1' already exists\"\n}\n\nfunction getJsonKeyValue () {\n  if [[ ${_RN_ROOT_EXISTS} ]]; then\n    ruby -KU -e \"require 'rubygems';require 'json'; output=JSON.parse('$1'); puts output[$_JSON_ROOT]['$2']\"\n  else\n    echo \"\"\n  fi;\n}\n\nfunction jsonBoolToYesNo () {\n  if [[ $1 == \"false\" ]]; then\n    echo \"NO\"\n  elif [[ $1 == \"true\" ]]; then\n    echo \"YES\"\n  else echo \"NO\"\n  fi\n}\n\necho \"info: -> ${_PROJECT_ABBREVIATION} build script started\"\necho \"info: 1) Locating ${_JSON_FILE_NAME} file:\"\n\nif [[ -z ${_CURRENT_SEARCH_DIR} ]]; then\n  _CURRENT_SEARCH_DIR=$(pwd)\nfi;\n\nwhile true; do\n  _CURRENT_SEARCH_DIR=$(dirname \"$_CURRENT_SEARCH_DIR\")\n  if [[ \"$_CURRENT_SEARCH_DIR\" == \"/\" ]] || [[ ${_CURRENT_LOOKUPS} -gt ${_MAX_LOOKUPS} ]]; then break; fi;\n  echo \"info:      ($_CURRENT_LOOKUPS of $_MAX_LOOKUPS) Searching in '$_CURRENT_SEARCH_DIR' for a ${_JSON_FILE_NAME} file.\"\n  _SEARCH_RESULT=$(find \"$_CURRENT_SEARCH_DIR\" -maxdepth 2 -name ${_JSON_FILE_NAME} -print | /usr/bin/head -n 1)\n  if [[ ${_SEARCH_RESULT} ]]; then\n    echo \"info:      ${_JSON_FILE_NAME} found at $_SEARCH_RESULT\"\n    break;\n  fi;\n  _CURRENT_LOOKUPS=$((_CURRENT_LOOKUPS+1))\ndone\n\nif [[ ${_SEARCH_RESULT} ]]; then\n  _JSON_OUTPUT_RAW=$(cat \"${_SEARCH_RESULT}\")\n  _RN_ROOT_EXISTS=$(ruby -KU -e \"require 'rubygems';require 'json'; output=JSON.parse('$_JSON_OUTPUT_RAW'); puts output[$_JSON_ROOT]\" || echo '')\n\n  if [[ ${_RN_ROOT_EXISTS} ]]; then\n    if ! python3 --version >/dev/null 2>&1; then echo \"python3 not found, app.json file processing error.\" && exit 1; fi\n    _JSON_OUTPUT_BASE64=$(python3 -c 'import json,sys,base64;print(base64.b64encode(bytes(json.dumps(json.loads(open('\"'${_SEARCH_RESULT}'\"', '\"'rb'\"').read())['${_JSON_ROOT}']), '\"'utf-8'\"')).decode())' || echo \"e30=\")\n  fi\n\n  _PLIST_ENTRY_KEYS+=(\"google_mobile_ads_json_raw\")\n  _PLIST_ENTRY_TYPES+=(\"string\")\n  _PLIST_ENTRY_VALUES+=(\"$_JSON_OUTPUT_BASE64\")\n\n  # config.delay_app_measurement_init\n  _DELAY_APP_MEASUREMENT=$(getJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"delay_app_measurement_init\")\n  if [[ $_DELAY_APP_MEASUREMENT == \"true\" ]]; then\n    _PLIST_ENTRY_KEYS+=(\"GADDelayAppMeasurementInit\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"YES\")\n  fi\n\n  # config.ios_app_id\n  _IOS_APP_ID=$(getJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"ios_app_id\")\n  if [[ $_IOS_APP_ID ]]; then\n    _PLIST_ENTRY_KEYS+=(\"GADApplicationIdentifier\")\n    _PLIST_ENTRY_TYPES+=(\"string\")\n    _PLIST_ENTRY_VALUES+=(\"$_IOS_APP_ID\")\n  fi\n\n  # config.sk_ad_network_items\n  _SK_AD_NETWORK_ITEMS=$(getJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"sk_ad_network_items\")\n  if [[ $_SK_AD_NETWORK_ITEMS ]]; then\n    _PLIST_ENTRY_KEYS+=(\"SKAdNetworkItems\")\n    _PLIST_ENTRY_TYPES+=(\"array\")\n    _PLIST_ENTRY_VALUES+=(\"\")\n\n    oldifs=$IFS\n    IFS=\"\n\"\n    array=($(echo \"$_SK_AD_NETWORK_ITEMS\"))\n    IFS=$oldifs\n    for i in \"${!array[@]}\"; do\n      _PLIST_ENTRY_KEYS+=(\"SKAdNetworkItems:$i:SKAdNetworkIdentifier\")\n      _PLIST_ENTRY_TYPES+=(\"string\")\n      _PLIST_ENTRY_VALUES+=(\"${array[i]}\")  \n    done\n  fi\n\n    # config.user_tracking_usage_description\n  _USER_TRACKING_USAGE_DESCRIPTION=$(getJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"user_tracking_usage_description\")\n  if [[ $_USER_TRACKING_USAGE_DESCRIPTION ]]; then\n    _PLIST_ENTRY_KEYS+=(\"NSUserTrackingUsageDescription\")\n    _PLIST_ENTRY_TYPES+=(\"string\")\n    _PLIST_ENTRY_VALUES+=(\"$_USER_TRACKING_USAGE_DESCRIPTION\")\n  fi\nelse\n  _PLIST_ENTRY_KEYS+=(\"google_mobile_ads_json_raw\")\n  _PLIST_ENTRY_TYPES+=(\"string\")\n  _PLIST_ENTRY_VALUES+=(\"$_JSON_OUTPUT_BASE64\")\n  echo \"warning:   A ${_JSON_FILE_NAME} file was not found, whilst this file is optional it is recommended to include it to auto-configure services.\"\nfi;\n\necho \"info: 2) Injecting Info.plist entries: \"\n\n# Log out the keys we're adding\nfor i in \"${!_PLIST_ENTRY_KEYS[@]}\"; do\n  echo \"    ->  $i) ${_PLIST_ENTRY_KEYS[$i]}\" \"${_PLIST_ENTRY_TYPES[$i]}\" \"${_PLIST_ENTRY_VALUES[$i]}\"\ndone\n\nif ! [[ -f \"${_TARGET_PLIST}\" ]]; then\n  echo \"error: unable to locate Info.plist to set properties. App will crash without GADApplicationIdentifier set.\"\n  exit 1\nfi\n\nif ! [[ $_IOS_APP_ID ]]; then\n  echo \"warning: ios_app_id key not found in react-native-google-mobile-ads key in app.json. App will crash without it.\"\n  echo \"         You can safely ignore this warning if you are using our Expo config plugin.\"\n  exit 0\nfi\n\nfor plist in \"${_TARGET_PLIST}\" \"${_DSYM_PLIST}\" ; do\n  if [[ -f \"${plist}\" ]]; then\n\n    # paths with spaces break the call to setPlistValue. temporarily modify\n    # the shell internal field separator variable (IFS), which normally\n    # includes spaces, to consist only of line breaks\n    oldifs=$IFS\n    IFS=\"\n\"\n\n    for i in \"${!_PLIST_ENTRY_KEYS[@]}\"; do\n      setPlistValue \"${_PLIST_ENTRY_KEYS[$i]}\" \"${_PLIST_ENTRY_TYPES[$i]}\" \"${_PLIST_ENTRY_VALUES[$i]}\" \"${plist}\"\n    done\n\n    # restore the original internal field separator value\n    IFS=$oldifs\n  else\n    echo \"warning:   A Info.plist build output file was not found (${plist})\"\n  fi\ndone\n\necho \"info: <- ${_PROJECT_ABBREVIATION} build script finished\"\n";
-		};
 
 		13B07F871A680F5B00A75B9A  = {
 			isa = PBXSourcesBuildPhase;
@@ -396,6 +447,8 @@
 			files = (
 				F11748422D0307B40044C1D9 ,
 				85F1F6FED386BD75262B5796 ,
+				7D621FFA672B6049E8ECDA0D ,
+				CBD60E96872B53E32F902491 ,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -608,6 +661,143 @@
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
+		};
+
+		12FAAB5B2DCB8C3668A58DDB  = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googleads/googleads-mobile-ios-mediation-moloco";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 4.0.0;
+			};
+		};
+		29EB593F0E22F8C9A517AB82  = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googleads/googleads-mobile-ios-mediation-inmobi";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 11.0.0;
+			};
+		};
+		4B5DEE9600DD8425301FE59D  = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googleads/googleads-mobile-ios-mediation-dtexchange";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 8.0.0;
+			};
+		};
+		4EFA66442DE2E93EDBEAC19D  = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googleads/googleads-mobile-ios-mediation-applovin";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 13.0.0;
+			};
+		};
+		4F76AE942A1E7ADE20768360  = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/adwhale-sdk/adwhale-sdk-ios";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.1.0;
+			};
+		};
+		6E9FF63B2A68D6FAEF0E6AC1  = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googleads/googleads-mobile-ios-mediation-unity";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 4.0.0;
+			};
+		};
+		9AA19A7D9F232DED2851F190  = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googleads/googleads-mobile-ios-mediation-pangle";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 8.0.0;
+			};
+		};
+		BBE6BD0181E7308C701C1DA3  = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/oth-pathclick-sdk/pointclick-sdk-ios";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.0.7;
+			};
+		};
+		DE86B8F5120CF5345134D99B  = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googleads/googleads-mobile-ios-mediation-mintegral";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 8.0.0;
+			};
+		};
+		F4981AE1AE7B07E6125EEF1C  = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googleads/googleads-mobile-ios-mediation-liftoffmonetize";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 7.0.0;
+			};
+		};
+
+		0AC2535A7B53690A2C985E5E  = {
+			isa = XCSwiftPackageProductDependency;
+			package = 12FAAB5B2DCB8C3668A58DDB ;
+			productName = MolocoAdapterTarget;
+		};
+		16CF70DC671A5E40F37D6157  = {
+			isa = XCSwiftPackageProductDependency;
+			package = F4981AE1AE7B07E6125EEF1C ;
+			productName = LiftoffMonetizeAdapterTarget;
+		};
+		205B46F4AF3BB1697CDD1F94  = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4B5DEE9600DD8425301FE59D ;
+			productName = DTExchangeAdapterTarget;
+		};
+		44A0D97ADEB22610ED0DDC32  = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4F76AE942A1E7ADE20768360 ;
+			productName = AdWhaleSDK;
+		};
+		4674842655ED9EBDF2507E17  = {
+			isa = XCSwiftPackageProductDependency;
+			package = DE86B8F5120CF5345134D99B ;
+			productName = MintegralAdapterTarget;
+		};
+		67CBEC19DC9DFCB5DA5E07BF  = {
+			isa = XCSwiftPackageProductDependency;
+			package = 6E9FF63B2A68D6FAEF0E6AC1 ;
+			productName = UnityAdapterTarget;
+		};
+		8D7536BF0B82E0E807FC3AE5  = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4F76AE942A1E7ADE20768360 ;
+			productName = AdWhaleAdMobAdapter;
+		};
+		B0B511569136B7ED0067C507  = {
+			isa = XCSwiftPackageProductDependency;
+			package = 29EB593F0E22F8C9A517AB82 ;
+			productName = InMobiAdapterTarget;
+		};
+		B6017C7618AC105AD8058FE2  = {
+			isa = XCSwiftPackageProductDependency;
+			package = BBE6BD0181E7308C701C1DA3 ;
+			productName = PointClickSdk;
+		};
+		C70EFDE1E390D5130DCA927D  = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4EFA66442DE2E93EDBEAC19D ;
+			productName = AppLovinAdapterTarget;
+		};
+		D263C67D2BCBB02BD55D74AF  = {
+			isa = XCSwiftPackageProductDependency;
+			package = 9AA19A7D9F232DED2851F190 ;
+			productName = PangleAdapterTarget;
 		};
 
 	};
