@@ -1113,6 +1113,101 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
 
           {}
           <View style={v_d81136.section}>
+            <View style={v_d81136.stepOpenHeader}>
+              <Text style={v_d81136.stepOpenLabel}>{v_8d41d7('home.today_steps')}</Text>
+              {v_661d5c && (
+                <View style={v_d81136.stepOpenNotif}>
+                  {v_092595 ? (
+                    <ActivityIndicator size="small" color="#7C3AED" />
+                  ) : (
+                    <Switch
+                      value={v_264467}
+                      onValueChange={v_16fedc}
+                      trackColor={{ false: '#E5E7EB', true: '#C4B5FD' }}
+                      thumbColor={v_264467 ? '#7C3AED' : '#F3F4F6'}
+                      accessibilityLabel={v_8d41d7('home.step_notification_label')}
+                    />
+                  )}
+                </View>
+              )}
+            </View>
+            <View style={v_d81136.stepOpenValueRow}>
+              <Text style={v_d81136.stepOpenValue}>{v_dc679a.toLocaleString()}</Text>
+              <Text style={v_d81136.stepOpenGoal}>
+                / {v_c19e2d.toLocaleString()}
+                <Text style={v_d81136.stepOpenGoalUnit}> {v_8d41d7('home.steps_unit')}</Text>
+              </Text>
+            </View>
+            <View style={v_d81136.stepOpenProgressTrack}>
+              <View
+                style={[
+                  v_d81136.stepOpenProgressFill,
+                  { width: `${Math.min(100, Math.round((v_dc679a / v_c19e2d) * 100))}%` },
+                ]}
+              />
+            </View>
+
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              contentContainerStyle={v_d81136.stepOpenMilestones}
+            >
+              {v_81d478.map((v_c5110a, v_a56041) => {
+                const v_fa25a3 = v_dc679a >= v_c5110a;
+                const v_ddef54 = v_b1361b.includes(v_a56041);
+                const v_26dce6 = v_fa25a3 && !v_ddef54 && !v_cd6f97;
+                const v_e0ed2f = !v_fa25a3;
+                return (
+                  <View key={v_c5110a} style={v_d81136.stepOpenMilestone}>
+                    <View
+                      style={[
+                        v_d81136.stepOpenCoin,
+                        v_ddef54 && v_d81136.stepOpenCoinClaimed,
+                        v_26dce6 && v_d81136.stepOpenCoinActive,
+                        v_e0ed2f && v_d81136.stepOpenCoinInactive,
+                      ]}
+                    >
+                      <Coins size={16} color={v_26dce6 ? '#FFFFFF' : v_ddef54 ? '#7C3AED' : '#9CA3AF'} />
+                    </View>
+                    <Text style={v_d81136.stepOpenMilestoneSteps} numberOfLines={1}>
+                      {v_c5110a.toLocaleString()}
+                    </Text>
+                    {v_0e0399 != null && (
+                      <Text style={v_d81136.stepOpenMilestoneReward} numberOfLines={1}>
+                        +{v_0e0399}M
+                      </Text>
+                    )}
+                    <TouchableOpacity
+                      style={[
+                        v_d81136.stepOpenClaimBtn,
+                        v_26dce6 && v_d81136.stepOpenClaimBtnActive,
+                        v_ddef54 && v_d81136.stepOpenClaimBtnClaimed,
+                        v_e0ed2f && v_d81136.stepOpenClaimBtnInactive,
+                      ]}
+                      onPress={() => v_2627c5(v_a56041)}
+                      disabled={!v_26dce6 || v_cd6f97}
+                      activeOpacity={0.8}
+                    >
+                      <Text
+                        style={[
+                          v_d81136.stepOpenClaimText,
+                          v_26dce6 && v_d81136.stepOpenClaimTextActive,
+                          v_ddef54 && v_d81136.stepOpenClaimTextClaimed,
+                          v_e0ed2f && v_d81136.stepOpenClaimTextInactive,
+                        ]}
+                        numberOfLines={1}
+                      >
+                        {v_ddef54 ? v_8d41d7('home.step_claimed') : v_8d41d7('home.step_receive')}
+                      </Text>
+                    </TouchableOpacity>
+                  </View>
+                );
+              })}
+            </ScrollView>
+
+            {}
+            {false && (
+            <>
             <Text style={v_d81136.sectionTitle}>{v_8d41d7('home.health_challenge')}</Text>
             <View style={v_d81136.challengeCardWrapper}>
               <LinearGradient
@@ -1180,7 +1275,7 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
                     const v_26dce6 = v_fa25a3 && !v_ddef54 && !v_cd6f97;
                     const v_e0ed2f = !v_fa25a3;
                     return (
-                      <View key={v_c5110a} style={v_d81136.stepMilestoneCard}>
+                      <View key={`legacy-${v_c5110a}`} style={v_d81136.stepMilestoneCard}>
                         <Text style={v_d81136.stepMilestoneLabelText}>
                           {v_8d41d7('home.steps_milestone', { count: v_c5110a })}
                         </Text>
@@ -1238,6 +1333,8 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
                 </View>
               </LinearGradient>
             </View>
+            </>
+            )}
           </View>
 
           {}
@@ -1653,6 +1750,125 @@ const v_d81136 = v_472849.create({
   attendanceBonusRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, letterSpacing: -0.5 },
   attendanceBonus: { fontSize: v_ef658a.medium, color: '#6B7280', letterSpacing: -0.5 },
   attendanceBonusHighlight: { fontFamily: v_843035.bold, color: '#615FFF' },
+  stepOpenHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 4,
+  },
+  stepOpenLabel: {
+    fontSize: 14,
+    fontFamily: v_843035.medium,
+    color: '#6B7280',
+  },
+  stepOpenNotif: {
+    transform: [{ scale: 0.9 }],
+  },
+  stepOpenValueRow: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    gap: 8,
+    marginBottom: 12,
+  },
+  stepOpenValue: {
+    fontSize: 44,
+    lineHeight: 50,
+    fontFamily: v_843035.bold,
+    color: '#111827',
+    letterSpacing: -1,
+  },
+  stepOpenGoal: {
+    fontSize: 16,
+    fontFamily: v_843035.semibold,
+    color: '#9CA3AF',
+  },
+  stepOpenGoalUnit: {
+    fontSize: 13,
+    fontFamily: v_843035.regular,
+    color: '#9CA3AF',
+  },
+  stepOpenProgressTrack: {
+    height: 6,
+    borderRadius: 999,
+    backgroundColor: '#E5E7EB',
+    overflow: 'hidden',
+    marginBottom: 16,
+  },
+  stepOpenProgressFill: {
+    height: '100%',
+    borderRadius: 999,
+    backgroundColor: '#7C3AED',
+  },
+  stepOpenMilestones: {
+    flexDirection: 'row',
+    gap: 10,
+    paddingRight: v_ff4e8b,
+  },
+  stepOpenMilestone: {
+    width: 76,
+    alignItems: 'center',
+  },
+  stepOpenCoin: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#F3F4F6',
+    marginBottom: 6,
+  },
+  stepOpenCoinActive: {
+    backgroundColor: '#7C3AED',
+  },
+  stepOpenCoinClaimed: {
+    backgroundColor: '#EDE9FE',
+  },
+  stepOpenCoinInactive: {
+    backgroundColor: '#F3F4F6',
+  },
+  stepOpenMilestoneSteps: {
+    fontSize: 11,
+    fontFamily: v_843035.medium,
+    color: '#4B5563',
+  },
+  stepOpenMilestoneReward: {
+    marginTop: 2,
+    fontSize: 10,
+    fontFamily: v_843035.semibold,
+    color: '#7C3AED',
+  },
+  stepOpenClaimBtn: {
+    marginTop: 8,
+    minWidth: 64,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: 999,
+    backgroundColor: '#F3F4F6',
+    alignItems: 'center',
+  },
+  stepOpenClaimBtnActive: {
+    backgroundColor: '#7C3AED',
+  },
+  stepOpenClaimBtnClaimed: {
+    backgroundColor: '#EDE9FE',
+  },
+  stepOpenClaimBtnInactive: {
+    backgroundColor: '#F3F4F6',
+  },
+  stepOpenClaimText: {
+    fontSize: 11,
+    fontFamily: v_843035.semibold,
+    color: '#6B7280',
+  },
+  stepOpenClaimTextActive: {
+    color: '#FFFFFF',
+  },
+  stepOpenClaimTextClaimed: {
+    color: '#7C3AED',
+  },
+  stepOpenClaimTextInactive: {
+    color: '#9CA3AF',
+  },
   challengeCardWrapper: {
     overflow: 'hidden',
     borderRadius: 12,
