@@ -1798,8 +1798,8 @@ const v_d81136 = v_472849.create({
   },
   stepOpenSectionBgImage: {
     position: 'absolute',
-    right: -8,
-    top: 8,
+    right: 18,
+    top: -6,
     width: 148,
     height: 148,
     opacity: 0.92,
