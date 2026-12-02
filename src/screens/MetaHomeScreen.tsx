@@ -1895,8 +1895,8 @@ const v_d81136 = v_472849.create({
     color: '#9CA3AF',
   },
   attendanceStampInBanner: {
-    width: 92,
-    height: 92,
+    width: 108,
+    height: 108,
     opacity: 0.95,
     transform: [{ rotate: '-8deg' }],
   },
