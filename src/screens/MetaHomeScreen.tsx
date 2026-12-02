@@ -1062,7 +1062,7 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
 
           {}
           <View style={[v_d81136.section, v_d81136.attendanceSection]}>
-            <Text style={v_d81136.sectionTitle}>{v_8d41d7('home.attendance_check')}</Text>
+            <Text style={[v_d81136.sectionTitle, v_d81136.attendanceSectionTitle]}>{v_8d41d7('home.attendance_check')}</Text>
             {}
             {false && (
             <Image
@@ -1814,43 +1814,42 @@ const v_d81136 = v_472849.create({
   attendanceCardWrapper: { overflow: 'hidden', borderRadius: 14, borderWidth: 1.108, borderColor: "#efefef", shadowColor: '#cccccc', shadowOffset: { width: 0, height: 10 }, shadowOpacity: 0.1, shadowRadius: 15, elevation: 6, backgroundColor: '#ffffff' },
   attendanceCard: { padding: v_9b1a04.large, overflow: 'hidden', borderRadius: 14 },
   attendanceOpen: {
-    marginTop: 2,
+    marginTop: 0,
     zIndex: 1,
   },
   attendanceBody: {
-    paddingTop: 4,
+    paddingTop: 0,
     paddingBottom: 0,
     paddingHorizontal: 0,
   },
   attendanceHeroBanner: {
-    borderRadius: 18,
-    backgroundColor: '#F3F4F6',
-    overflow: 'hidden',
-    marginBottom: 10,
+    backgroundColor: 'transparent',
+    marginBottom: 4,
     width: '100%',
   },
   attendanceHeroGradient: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: 18,
-    paddingLeft: 18,
-    paddingRight: 10,
-    gap: 6,
-    minHeight: 120,
+    paddingVertical: 0,
+    paddingLeft: 0,
+    paddingRight: 0,
+    gap: 4,
+    minHeight: 0,
   },
   attendanceHeroMain: {
     flex: 1,
     minWidth: 0,
     justifyContent: 'center',
+    paddingRight: 4,
   },
   attendanceHeroTitle: {
-    fontSize: 16,
+    fontSize: 15,
     fontFamily: v_843035.bold,
     color: '#111827',
-    marginBottom: 6,
+    marginBottom: 4,
   },
   attendanceHeroSub: {
-    fontSize: 15,
+    fontSize: 14,
     fontFamily: v_843035.bold,
     color: '#615FFF',
   },
@@ -1858,8 +1857,8 @@ const v_d81136 = v_472849.create({
     flexDirection: 'row',
     alignItems: 'baseline',
     justifyContent: 'space-between',
-    marginBottom: 12,
-    paddingHorizontal: 2,
+    marginBottom: 8,
+    paddingHorizontal: 0,
   },
   attendanceCountLabel: {
     fontSize: 13,
@@ -1888,9 +1887,9 @@ const v_d81136 = v_472849.create({
     color: '#615FFF',
   },
   attendanceStampInBanner: {
-    width: 118,
-    height: 118,
-    opacity: 0.96,
+    width: 104,
+    height: 104,
+    opacity: 0.98,
     transform: [{ rotate: '-6deg' }],
   },
   attendanceStampInBannerDone: {
@@ -1906,6 +1905,10 @@ const v_d81136 = v_472849.create({
   attendanceSection: {
     position: 'relative',
     overflow: 'visible',
+    marginBottom: v_9b1a04.large,
+  },
+  attendanceSectionTitle: {
+    marginBottom: 6,
   },
   attendanceStampFloat: {
     position: 'absolute',
