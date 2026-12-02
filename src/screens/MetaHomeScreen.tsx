@@ -1072,8 +1072,9 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
               resizeMode="contain"
               pointerEvents="none"
             />
-            <View style={[v_d81136.attendanceCardWrapper, v_d81136.attendanceCardWrapperWithStamp]}>
-              <View style={v_d81136.attendanceCard}>
+            {}
+            <View style={v_d81136.attendanceOpen}>
+              <View style={v_d81136.attendanceBody}>
                 <View style={v_d81136.attendanceHeader}>
                   <View style={v_d81136.attendanceHeaderText}>
                     <Text style={v_d81136.attendanceMain}>{v_8d41d7('home.daily_attendance_coins')}</Text>
@@ -1782,12 +1783,18 @@ const v_d81136 = v_472849.create({
     color: 'rgba(255,255,255,0.85)',
     marginTop: 2,
   },
+
   attendanceCardWrapper: { overflow: 'hidden', borderRadius: 14, borderWidth: 1.108, borderColor: "#efefef", shadowColor: '#cccccc', shadowOffset: { width: 0, height: 10 }, shadowOpacity: 0.1, shadowRadius: 15, elevation: 6, backgroundColor: '#ffffff' },
-  attendanceCardWrapperWithStamp: {
+  attendanceCard: { padding: v_9b1a04.large, overflow: 'hidden', borderRadius: 14 },
+  attendanceOpen: {
     marginTop: 2,
     zIndex: 1,
   },
-  attendanceCard: { padding: v_9b1a04.large, overflow: 'hidden', borderRadius: 14 },
+  attendanceBody: {
+    paddingTop: 4,
+    paddingBottom: 0,
+    paddingHorizontal: 0,
+  },
   attendanceHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 16 },
   attendanceHeaderText: { flex: 1, paddingRight: 72 },
   attendanceMain: { fontSize: 17, fontFamily: v_843035.bold, color: v_1bfbd0.text, marginBottom: 4 },
