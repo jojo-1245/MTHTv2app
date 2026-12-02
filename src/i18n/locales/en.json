@@ -311,6 +311,7 @@
     "attendance_reward_prefix": "Get ",
     "attendance_reward_highlight": "+0.15 MTHT",
     "attendance_reward_suffix": " when you check in today!",
+    "attendance_banner_reward": "Check in for +{{amount}} MTHT",
     "attendance_bonus": "Get 0.15 MTHT daily — about 1.05 MTHT over 7 days!",
     "attendance_bonus_prefix": "Daily check-in: ",
     "attendance_bonus_highlight": "0.15 MTHT × 7",

@@ -1079,28 +1079,17 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
             <View style={v_d81136.attendanceOpen}>
               <View style={v_d81136.attendanceBody}>
                 <View style={v_d81136.attendanceHeroBanner}>
-                  <LinearGradient
-                    colors={['#F5F3FF', '#EEF2FF', '#F8F0FF']}
-                    start={{ x: 0, y: 0 }}
-                    end={{ x: 1, y: 1 }}
-                    style={v_d81136.attendanceHeroGradient}
-                  >
+                  <View style={v_d81136.attendanceHeroGradient}>
                     <View style={v_d81136.attendanceHeroMain}>
-                      <Text style={v_d81136.attendanceHeroTitle}>{v_8d41d7('home.daily_attendance_coins')}</Text>
-                      <Text style={v_d81136.attendanceHeroSub}>
-                        {v_8d41d7('home.attendance_reward_prefix')}
-                        <Text style={v_d81136.attendanceHeroSubAccent}>+{v_55087c} MTHT</Text>
-                        {v_8d41d7('home.attendance_reward_suffix')}
+                      <Text style={v_d81136.attendanceHeroTitle}>
+                        {v_8d41d7('home.daily_attendance_coins')}
                       </Text>
-                      <View style={v_d81136.attendanceHeroValueRow}>
-                        <Text style={v_d81136.attendanceHeroValue}>{v_f2fb87}</Text>
-                        <Text style={v_d81136.attendanceHeroGoal}>
-                          / {v_b43899}
-                          <Text style={v_d81136.attendanceHeroGoalUnit}>
-                            {v_8d41d7('home.days_unit', { defaultValue: '일' })}
-                          </Text>
-                        </Text>
-                      </View>
+                      <Text style={v_d81136.attendanceHeroSub}>
+                        {v_8d41d7('home.attendance_banner_reward', {
+                          defaultValue: '체크시 +{{amount}} MTHT',
+                          amount: v_55087c,
+                        })}
+                      </Text>
                     </View>
                     <Image
                       source={v_cf375b}
@@ -1110,7 +1099,14 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
                       ]}
                       resizeMode="contain"
                     />
-                  </LinearGradient>
+                  </View>
+                </View>
+                <View style={v_d81136.attendanceCountRow}>
+                  <Text style={v_d81136.attendanceCountLabel}>{v_8d41d7('home.week_attendance_status')}</Text>
+                  <Text style={v_d81136.attendanceCountValue}>
+                    <Text style={v_d81136.attendanceCountCurrent}>{v_f2fb87}</Text>
+                    /{v_b43899}{v_8d41d7('home.days_unit', { defaultValue: '일' })}
+                  </Text>
                 </View>
 
                 {}
@@ -1827,44 +1823,58 @@ const v_d81136 = v_472849.create({
     paddingHorizontal: 0,
   },
   attendanceHeroBanner: {
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: '#DDD6FE',
+    borderRadius: 18,
+    backgroundColor: '#F3F4F6',
     overflow: 'hidden',
-    marginBottom: 16,
+    marginBottom: 10,
     width: '100%',
   },
   attendanceHeroGradient: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: 14,
-    paddingHorizontal: 16,
-    gap: 8,
+    paddingVertical: 18,
+    paddingLeft: 18,
+    paddingRight: 10,
+    gap: 6,
+    minHeight: 120,
   },
   attendanceHeroMain: {
     flex: 1,
     minWidth: 0,
+    justifyContent: 'center',
   },
   attendanceHeroTitle: {
     fontSize: 16,
     fontFamily: v_843035.bold,
-    color: '#1F2937',
-    marginBottom: 4,
+    color: '#111827',
+    marginBottom: 6,
   },
   attendanceHeroSub: {
-    fontSize: 13,
-    fontFamily: v_843035.regular,
-    color: '#6B7280',
-    marginBottom: 8,
-  },
-  attendanceHeroSubAccent: {
+    fontSize: 15,
     fontFamily: v_843035.bold,
     color: '#615FFF',
   },
-  attendanceHeroValueRow: {
+  attendanceCountRow: {
     flexDirection: 'row',
     alignItems: 'baseline',
-    gap: 6,
+    justifyContent: 'space-between',
+    marginBottom: 12,
+    paddingHorizontal: 2,
+  },
+  attendanceCountLabel: {
+    fontSize: 13,
+    fontFamily: v_843035.medium,
+    color: '#6B7280',
+  },
+  attendanceCountValue: {
+    fontSize: 16,
+    fontFamily: v_843035.semibold,
+    color: '#6B7280',
+  },
+  attendanceCountCurrent: {
+    fontSize: 22,
+    fontFamily: v_843035.bold,
+    color: '#111827',
   },
   attendanceBtnHint: {
     textAlign: 'center',
@@ -1877,32 +1887,15 @@ const v_d81136 = v_472849.create({
     fontFamily: v_843035.bold,
     color: '#615FFF',
   },
-  attendanceHeroValue: {
-    fontSize: 40,
-    lineHeight: 46,
-    fontFamily: v_843035.bold,
-    color: '#111827',
-    letterSpacing: -1,
-  },
-  attendanceHeroGoal: {
-    fontSize: 18,
-    fontFamily: v_843035.semibold,
-    color: '#9CA3AF',
-  },
-  attendanceHeroGoalUnit: {
-    fontSize: 14,
-    fontFamily: v_843035.regular,
-    color: '#9CA3AF',
-  },
   attendanceStampInBanner: {
-    width: 108,
-    height: 108,
-    opacity: 0.95,
-    transform: [{ rotate: '-8deg' }],
+    width: 118,
+    height: 118,
+    opacity: 0.96,
+    transform: [{ rotate: '-6deg' }],
   },
   attendanceStampInBannerDone: {
     opacity: 1,
-    transform: [{ rotate: '-12deg' }, { scale: 1.04 }],
+    transform: [{ rotate: '-10deg' }, { scale: 1.03 }],
   },
   attendanceHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 16 },
   attendanceHeaderText: { flex: 1, paddingRight: 72 },
