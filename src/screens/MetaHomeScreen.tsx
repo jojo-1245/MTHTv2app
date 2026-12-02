@@ -32,6 +32,7 @@ import {
   v_4ce80f,
   v_56d16a,
   v_5b105c,
+  v_d2b5a4,
   v_e4f0c5,
   v_3e7a50,
   v_c940dd,
@@ -218,7 +219,7 @@ const v_9c75ed = [
   require('../../assets/images/product/yucod_03.png'),
 ];
 const v_def560 = require('../../assets/images/symbol_hint_brown.png');
-const v_a7767f = require('../../assets/images/step_shoes_bg.jpg');
+const v_a7767f = require('../../assets/images/step_shoes_bg.png');
 const v_cf375b = require('../../assets/images/attendance_stamp.png');
 
 const { width: v_0d9f50 } = v_700696.get('window');
@@ -867,9 +868,10 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
 
   return (
     <MainLayout activeKey="home">
-      <SafeView style={v_d81136.screen} showBottomBackground={false}>
+      <SafeView style={v_d81136.screen} backgroundColor="#FFFFFF" showBottomBackground={false}>
         <SafeScrollView
           style={v_d81136.scrollView}
+          backgroundColor="#FFFFFF"
           showBottomBackground={false}
           disableBottomPadding={true}
           showStatusBarBackground={true}
@@ -982,7 +984,59 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
           </View>
           {}
           <View style={v_d81136.section}>
-            {}
+            <Text style={v_d81136.sectionTitle}>{v_8d41d7('home.my_health_management')}</Text>
+
+            <View style={v_d81136.managementGrid}>
+              {}
+              {!v_9d6425() && (
+              <TouchableOpacity style={[v_d81136.managementCard, { width: v_597fae }]} onPress={v_ae6f36} activeOpacity={0.8}>
+                <View style={[v_d81136.mgmtIconWrapSm, { backgroundColor: '#FEE2E2' }]}>
+                  <Heart size={24} color="#EF4444" />
+                </View>
+                <Text style={v_d81136.mgmtTitleCompact} numberOfLines={1}>{v_8d41d7('home.health_analysis')}</Text>
+                <Text style={v_d81136.mgmtSubCompact} numberOfLines={2}>{v_8d41d7('home.comprehensive_health_check')}</Text>
+              </TouchableOpacity>
+              )}
+              <TouchableOpacity style={[v_d81136.managementCard, { width: v_597fae }]} onPress={v_74d6ea} activeOpacity={0.8}>
+                <View style={[v_d81136.mgmtIconWrapSm, { backgroundColor: '#DBEAFE' }]}>
+                  <Droplet size={24} color="#3B82F6" />
+                </View>
+                <Text style={v_d81136.mgmtTitleCompact} numberOfLines={1}>{v_8d41d7('home.skin_analysis')}</Text>
+                <Text style={v_d81136.mgmtSubCompact} numberOfLines={2}>
+                  {v_326be8.OS === 'ios' ? v_8d41d7('home.ai_skin_diagnosis_ios') : v_8d41d7('home.ai_skin_diagnosis')}
+                </Text>
+              </TouchableOpacity>
+              {!v_34f540() && (
+              <TouchableOpacity
+                style={[v_d81136.managementCard, { width: v_597fae }]}
+                onPress={v_e6d488}
+                activeOpacity={0.8}
+              >
+                <View style={[v_d81136.mgmtIconWrapSm, { backgroundColor: '#D1FAE5' }]}>
+                  <Stethoscope size={24} color="#10B981" />
+                </View>
+                <Text style={v_d81136.mgmtTitleCompact} numberOfLines={1}>{v_8d41d7('home.nhis_checkup')}</Text>
+                <Text style={v_d81136.mgmtSubCompact} numberOfLines={2}>{v_8d41d7('home.nhis_checkup_desc')}</Text>
+              </TouchableOpacity>
+              )}
+              {v_2536ed() && (
+              <TouchableOpacity
+                style={[v_d81136.managementCard, { width: v_597fae }]}
+                onPress={v_6a7c83}
+                activeOpacity={0.8}
+              >
+                <View style={[v_d81136.mgmtIconWrapSm, { backgroundColor: '#FEF3C7' }]}>
+                  <Pill size={24} color="#F59E0B" />
+                </View>
+                <Text style={v_d81136.mgmtTitleCompact} numberOfLines={1}>{v_8d41d7('home.meds_title', { defaultValue: '내 복용약' })}</Text>
+                <Text style={v_d81136.mgmtSubCompact} numberOfLines={2}>{v_8d41d7('home.meds_desc', { defaultValue: '처방·복용약 참고' })}</Text>
+              </TouchableOpacity>
+              )}
+            </View>
+          </View>
+
+          {}
+          <View style={v_d81136.section}>
             <TouchableOpacity style={v_d81136.aiHintyBanner} onPress={v_0764b8} activeOpacity={0.85}>
               <LinearGradient
                 colors={['#F7F5FF', '#EEF2FF', '#F8F0FF']}
@@ -1008,56 +1062,6 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
                 </View>
               </LinearGradient>
             </TouchableOpacity>
-
-            <Text style={[v_d81136.sectionTitle, { marginTop: v_9b1a04.medium }]}>{v_8d41d7('home.my_health_management')}</Text>
-
-            <View style={v_d81136.managementGrid}>
-              {}
-              {!v_9d6425() && (
-              <TouchableOpacity style={[v_d81136.managementCard, { width: v_597fae }]} onPress={v_ae6f36} activeOpacity={0.8}>
-                <View style={[v_d81136.mgmtIconWrapSm, { backgroundColor: '#FEE2E2' }]}>
-                  <Heart size={20} color="#EF4444" />
-                </View>
-                <Text style={v_d81136.mgmtTitleCompact} numberOfLines={1}>{v_8d41d7('home.health_analysis')}</Text>
-                <Text style={v_d81136.mgmtSubCompact} numberOfLines={2}>{v_8d41d7('home.comprehensive_health_check')}</Text>
-              </TouchableOpacity>
-              )}
-              <TouchableOpacity style={[v_d81136.managementCard, { width: v_597fae }]} onPress={v_74d6ea} activeOpacity={0.8}>
-                <View style={[v_d81136.mgmtIconWrapSm, { backgroundColor: '#DBEAFE' }]}>
-                  <Droplet size={20} color="#3B82F6" />
-                </View>
-                <Text style={v_d81136.mgmtTitleCompact} numberOfLines={1}>{v_8d41d7('home.skin_analysis')}</Text>
-                <Text style={v_d81136.mgmtSubCompact} numberOfLines={2}>
-                  {v_326be8.OS === 'ios' ? v_8d41d7('home.ai_skin_diagnosis_ios') : v_8d41d7('home.ai_skin_diagnosis')}
-                </Text>
-              </TouchableOpacity>
-              {!v_34f540() && (
-              <TouchableOpacity
-                style={[v_d81136.managementCard, { width: v_597fae }]}
-                onPress={v_e6d488}
-                activeOpacity={0.8}
-              >
-                <View style={[v_d81136.mgmtIconWrapSm, { backgroundColor: '#D1FAE5' }]}>
-                  <Stethoscope size={20} color="#10B981" />
-                </View>
-                <Text style={v_d81136.mgmtTitleCompact} numberOfLines={1}>{v_8d41d7('home.nhis_checkup')}</Text>
-                <Text style={v_d81136.mgmtSubCompact} numberOfLines={2}>{v_8d41d7('home.nhis_checkup_desc')}</Text>
-              </TouchableOpacity>
-              )}
-              {v_2536ed() && (
-              <TouchableOpacity
-                style={[v_d81136.managementCard, { width: v_597fae }]}
-                onPress={v_6a7c83}
-                activeOpacity={0.8}
-              >
-                <View style={[v_d81136.mgmtIconWrapSm, { backgroundColor: '#FEF3C7' }]}>
-                  <Heart size={20} color="#F59E0B" />
-                </View>
-                <Text style={v_d81136.mgmtTitleCompact} numberOfLines={1}>{v_8d41d7('home.meds_title', { defaultValue: '내 복용약' })}</Text>
-                <Text style={v_d81136.mgmtSubCompact} numberOfLines={2}>{v_8d41d7('home.meds_desc', { defaultValue: '처방·복용약 참고 (의료 자문 아님)' })}</Text>
-              </TouchableOpacity>
-              )}
-            </View>
           </View>
 
           {}
@@ -1081,15 +1085,22 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
                 <View style={v_d81136.attendanceHeroBanner}>
                   <View style={v_d81136.attendanceHeroGradient}>
                     <View style={v_d81136.attendanceHeroMain}>
-                      <Text style={v_d81136.attendanceHeroTitle}>
-                        {v_8d41d7('home.daily_attendance_coins')}
+                      <View style={v_d81136.attendanceHeroTitleRow}>
+                        <Coins size={18} color="#F59E0B" fill="#FBBF24" strokeWidth={2} />
+                        <Text style={v_d81136.attendanceHeroTitle}>
+                          {v_8d41d7('home.daily_attendance_coins')}
+                        </Text>
+                      </View>
+                      <Text style={v_d81136.attendanceHeroReward}>
+                        +{v_55087c} MTHT
                       </Text>
-                      <Text style={v_d81136.attendanceHeroSub}>
-                        {v_8d41d7('home.attendance_banner_reward', {
-                          defaultValue: '체크시 +{{amount}} MTHT',
-                          amount: v_55087c,
-                        })}
-                      </Text>
+                      <View style={v_d81136.attendanceCountRow}>
+                        <Text style={v_d81136.attendanceCountLabel}>{v_8d41d7('home.week_attendance_status')}</Text>
+                        <Text style={v_d81136.attendanceCountValue}>
+                          <Text style={v_d81136.attendanceCountCurrent}>{v_f2fb87}</Text>
+                          /{v_b43899}{v_8d41d7('home.days_unit', { defaultValue: '일' })}
+                        </Text>
+                      </View>
                     </View>
                     <Image
                       source={v_cf375b}
@@ -1100,13 +1111,6 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
                       resizeMode="contain"
                     />
                   </View>
-                </View>
-                <View style={v_d81136.attendanceCountRow}>
-                  <Text style={v_d81136.attendanceCountLabel}>{v_8d41d7('home.week_attendance_status')}</Text>
-                  <Text style={v_d81136.attendanceCountValue}>
-                    <Text style={v_d81136.attendanceCountCurrent}>{v_f2fb87}</Text>
-                    /{v_b43899}{v_8d41d7('home.days_unit', { defaultValue: '일' })}
-                  </Text>
                 </View>
 
                 {}
@@ -1229,7 +1233,7 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
             >
               {v_81d478.map((v_c5110a, v_a56041) => {
 
-                const v_26e260 = true;
+                const v_26e260 = false;
                 const v_fa25a3 = v_26e260 ? v_a56041 <= 1 : v_dc679a >= v_c5110a;
                 const v_ddef54 = v_26e260 ? v_a56041 === 0 : v_b1361b.includes(v_a56041);
                 const v_26dce6 = v_26e260
@@ -1573,7 +1577,7 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
 const v_d81136 = v_472849.create({
   screen: {
     flex: 1,
-    backgroundColor: '#F9FAFB',
+    backgroundColor: '#FFFFFF',
   },
   headerContainer: {
     height: 500,
@@ -1678,23 +1682,23 @@ const v_d81136 = v_472849.create({
   managementCard: {
     backgroundColor: '#FFFFFF',
     borderRadius: 14,
-    paddingVertical: 14,
+    paddingTop: 16,
+    paddingBottom: 14,
     paddingHorizontal: 14,
-    minHeight: 118,
+    minHeight: 132,
     shadowColor: '#cccccc',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.06,
     shadowRadius: 6,
     elevation: 3,
-    overflow: 'hidden',
-    alignItems: 'flex-start',
+    alignItems: 'center',
     borderWidth: 1,
     borderColor: v_1bfbd0.borderLight,
   },
   mgmtIconWrapSm: {
-    width: 36,
-    height: 36,
-    borderRadius: 10,
+    width: 44,
+    height: 44,
+    borderRadius: 12,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -1702,8 +1706,9 @@ const v_d81136 = v_472849.create({
     fontSize: v_ef658a.medium,
     fontFamily: v_843035.bold,
     color: v_1bfbd0.text,
-    marginTop: 10,
+    marginTop: 12,
     width: '100%',
+    textAlign: 'center',
   },
   mgmtSubCompact: {
     fontSize: 11,
@@ -1711,8 +1716,8 @@ const v_d81136 = v_472849.create({
     color: '#6B7280',
     marginTop: 4,
     lineHeight: 15,
-    height: 30,
     width: '100%',
+    textAlign: 'center',
   },
   aiHintyBanner: {
     borderRadius: 16,
@@ -1824,8 +1829,10 @@ const v_d81136 = v_472849.create({
   },
   attendanceHeroBanner: {
     backgroundColor: 'transparent',
-    marginBottom: 4,
+    marginBottom: 8,
     width: '100%',
+    paddingVertical: 2,
+    paddingHorizontal: 0,
   },
   attendanceHeroGradient: {
     flexDirection: 'row',
@@ -1833,7 +1840,7 @@ const v_d81136 = v_472849.create({
     paddingVertical: 0,
     paddingLeft: 0,
     paddingRight: 0,
-    gap: 4,
+    gap: 2,
     minHeight: 0,
   },
   attendanceHeroMain: {
@@ -1842,36 +1849,51 @@ const v_d81136 = v_472849.create({
     justifyContent: 'center',
     paddingRight: 4,
   },
+  attendanceHeroTitleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    marginBottom: 2,
+  },
   attendanceHeroTitle: {
-    fontSize: 15,
+    flexShrink: 1,
+    fontSize: 17,
+    lineHeight: 22,
     fontFamily: v_843035.bold,
     color: '#111827',
-    marginBottom: 4,
+    letterSpacing: -0.4,
+  },
+  attendanceHeroReward: {
+    fontSize: 15,
+    fontFamily: v_843035.semibold,
+    color: '#615FFF',
+    letterSpacing: -0.2,
+    marginBottom: 6,
   },
   attendanceHeroSub: {
     fontSize: 14,
     fontFamily: v_843035.bold,
-    color: '#615FFF',
+    color: '#111827',
   },
   attendanceCountRow: {
     flexDirection: 'row',
     alignItems: 'baseline',
-    justifyContent: 'space-between',
-    marginBottom: 8,
+    gap: 6,
+    marginBottom: 0,
     paddingHorizontal: 0,
   },
   attendanceCountLabel: {
-    fontSize: 13,
+    fontSize: 12,
     fontFamily: v_843035.medium,
     color: '#6B7280',
   },
   attendanceCountValue: {
-    fontSize: 16,
+    fontSize: 13,
     fontFamily: v_843035.semibold,
     color: '#6B7280',
   },
   attendanceCountCurrent: {
-    fontSize: 22,
+    fontSize: 15,
     fontFamily: v_843035.bold,
     color: '#111827',
   },
@@ -1887,14 +1909,14 @@ const v_d81136 = v_472849.create({
     color: '#615FFF',
   },
   attendanceStampInBanner: {
-    width: 104,
-    height: 104,
-    opacity: 0.98,
-    transform: [{ rotate: '-6deg' }],
+    width: 96,
+    height: 96,
+    opacity: 1,
+    transform: [{ rotate: '-4deg' }],
   },
   attendanceStampInBannerDone: {
     opacity: 1,
-    transform: [{ rotate: '-10deg' }, { scale: 1.03 }],
+    transform: [{ rotate: '-7deg' }, { scale: 1.02 }],
   },
   attendanceHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 16 },
   attendanceHeaderText: { flex: 1, paddingRight: 72 },
@@ -2351,7 +2373,7 @@ const v_d81136 = v_472849.create({
   productPriceText: { fontSize: 13, fontFamily: v_843035.bold, color: '#000000', letterSpacing: -0.5 },
   productRating: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   productRatingText: { fontSize: 12, fontFamily: v_843035.regular, color: '#9CA3AF' },
-  scrollView: { flex: 1, backgroundColor: '#F9FAFB' },
+  scrollView: { flex: 1, backgroundColor: '#FFFFFF' },
   scrollContent: { flexGrow: 1, paddingBottom: v_9b1a04.xlarge, overflow: 'visible' },
 });
 
