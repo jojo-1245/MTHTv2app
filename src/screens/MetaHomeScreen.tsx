@@ -1082,7 +1082,11 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
                     end={{ x: 1, y: 1 }}
                     style={v_d81136.attendanceHeroGradient}
                   >
-                    <Text style={v_d81136.attendanceHeroLabel}>{v_8d41d7('home.daily_attendance_coins')}</Text>
+                    <Text style={v_d81136.attendanceHeroLabel}>
+                      {v_8d41d7('home.attendance_reward_prefix')}
+                      <Text style={v_d81136.attendanceHeroLabelAccent}>+{v_55087c} MTHT</Text>
+                      {v_8d41d7('home.attendance_reward_suffix')}
+                    </Text>
                     <View style={v_d81136.attendanceHeroValueRow}>
                       <Text style={v_d81136.attendanceHeroValue}>{v_f2fb87}</Text>
                       <Text style={v_d81136.attendanceHeroGoal}>
@@ -1092,11 +1096,6 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
                         </Text>
                       </Text>
                     </View>
-                    <Text style={v_d81136.attendanceHeroSub}>
-                      {v_8d41d7('home.attendance_reward_prefix')}
-                      <Text style={v_d81136.attendanceHeroSubAccent}>+{v_55087c} MTHT</Text>
-                      {v_8d41d7('home.attendance_reward_suffix')}
-                    </Text>
                   </LinearGradient>
                 </View>
 
@@ -1809,23 +1808,27 @@ const v_d81136 = v_472849.create({
     borderColor: '#DDD6FE',
     overflow: 'hidden',
     marginBottom: 16,
-    marginRight: 56,
+    width: '100%',
   },
   attendanceHeroGradient: {
     paddingVertical: 14,
     paddingHorizontal: 16,
+    paddingRight: 96,
   },
   attendanceHeroLabel: {
     fontSize: 14,
-    fontFamily: v_843035.semibold,
+    fontFamily: v_843035.medium,
     color: '#6B7280',
     marginBottom: 4,
+  },
+  attendanceHeroLabelAccent: {
+    fontFamily: v_843035.bold,
+    color: '#615FFF',
   },
   attendanceHeroValueRow: {
     flexDirection: 'row',
     alignItems: 'baseline',
     gap: 6,
-    marginBottom: 6,
   },
   attendanceHeroValue: {
     fontSize: 40,
@@ -1843,15 +1846,6 @@ const v_d81136 = v_472849.create({
     fontSize: 14,
     fontFamily: v_843035.regular,
     color: '#9CA3AF',
-  },
-  attendanceHeroSub: {
-    fontSize: 13,
-    fontFamily: v_843035.regular,
-    color: '#6B7280',
-  },
-  attendanceHeroSubAccent: {
-    fontFamily: v_843035.bold,
-    color: '#615FFF',
   },
   attendanceHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 16 },
   attendanceHeaderText: { flex: 1, paddingRight: 72 },
