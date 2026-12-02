@@ -1075,43 +1075,51 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
             {}
             <View style={v_d81136.attendanceOpen}>
               <View style={v_d81136.attendanceBody}>
+                <View style={v_d81136.attendanceHeroBanner}>
+                  <LinearGradient
+                    colors={['#F5F3FF', '#EEF2FF', '#F8F0FF']}
+                    start={{ x: 0, y: 0 }}
+                    end={{ x: 1, y: 1 }}
+                    style={v_d81136.attendanceHeroGradient}
+                  >
+                    <Text style={v_d81136.attendanceHeroLabel}>{v_8d41d7('home.daily_attendance_coins')}</Text>
+                    <View style={v_d81136.attendanceHeroValueRow}>
+                      <Text style={v_d81136.attendanceHeroValue}>{v_f2fb87}</Text>
+                      <Text style={v_d81136.attendanceHeroGoal}>
+                        / {v_b43899}
+                        <Text style={v_d81136.attendanceHeroGoalUnit}>
+                          {v_8d41d7('home.days_unit', { defaultValue: '일' })}
+                        </Text>
+                      </Text>
+                    </View>
+                    <Text style={v_d81136.attendanceHeroSub}>
+                      {v_8d41d7('home.attendance_reward_prefix')}
+                      <Text style={v_d81136.attendanceHeroSubAccent}>+{v_55087c} MTHT</Text>
+                      {v_8d41d7('home.attendance_reward_suffix')}
+                    </Text>
+                  </LinearGradient>
+                </View>
+
+                {}
+                {false && (
+                <>
                 <View style={v_d81136.attendanceHeader}>
                   <View style={v_d81136.attendanceHeaderText}>
                     <Text style={v_d81136.attendanceMain}>{v_8d41d7('home.daily_attendance_coins')}</Text>
-
-                    {
-
-}
                     <Text style={v_d81136.challengeReward}>
                       {v_8d41d7('home.attendance_reward_prefix')}
                       <Text style={v_d81136.attendanceRewardHighlight}>+{v_55087c} MTHT</Text>
                       {v_8d41d7('home.attendance_reward_suffix')}
                     </Text>
                   </View>
-                  {}
-                  {false && (
-                  <View style={v_d81136.calendarIcon}>
-                    <TouchableOpacity
-                      onPress={v_357e61}
-                      disabled={v_07cadc || v_1f7868}
-                      accessibilityRole="button"
-                      accessibilityLabel={v_8d41d7('home.attendance_refresh', '출석 상태 새로고침')}
-                      hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-                    >
-                      {v_07cadc ? (
-                        <ActivityIndicator size="small" color="#615FFF" />
-                      ) : (
-                        <RefreshCw size={22} color="#615FFF" />
-                      )}
-                    </TouchableOpacity>
-                  </View>
-                  )}
                 </View>
                 <View style={v_d81136.weekStatus}>
                   <Text style={v_d81136.weekLabel}>{v_8d41d7('home.week_attendance_status')}</Text>
-
                   <Text style={v_d81136.weekDays}>{v_8d41d7('home.days_format', { current: v_f2fb87, total: v_b43899 })}</Text>
                 </View>
+                </>
+                )}
+
                 <View style={v_d81136.weekGrid}>
                   {v_857bbc.map((v_b24339, v_ebec57) => (
                     <View key={v_b24339} style={v_d81136.weekDayCol}>
@@ -1794,6 +1802,56 @@ const v_d81136 = v_472849.create({
     paddingTop: 4,
     paddingBottom: 0,
     paddingHorizontal: 0,
+  },
+  attendanceHeroBanner: {
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: '#DDD6FE',
+    overflow: 'hidden',
+    marginBottom: 16,
+    marginRight: 56,
+  },
+  attendanceHeroGradient: {
+    paddingVertical: 14,
+    paddingHorizontal: 16,
+  },
+  attendanceHeroLabel: {
+    fontSize: 14,
+    fontFamily: v_843035.semibold,
+    color: '#6B7280',
+    marginBottom: 4,
+  },
+  attendanceHeroValueRow: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    gap: 6,
+    marginBottom: 6,
+  },
+  attendanceHeroValue: {
+    fontSize: 40,
+    lineHeight: 46,
+    fontFamily: v_843035.bold,
+    color: '#111827',
+    letterSpacing: -1,
+  },
+  attendanceHeroGoal: {
+    fontSize: 18,
+    fontFamily: v_843035.semibold,
+    color: '#9CA3AF',
+  },
+  attendanceHeroGoalUnit: {
+    fontSize: 14,
+    fontFamily: v_843035.regular,
+    color: '#9CA3AF',
+  },
+  attendanceHeroSub: {
+    fontSize: 13,
+    fontFamily: v_843035.regular,
+    color: '#6B7280',
+  },
+  attendanceHeroSubAccent: {
+    fontFamily: v_843035.bold,
+    color: '#615FFF',
   },
   attendanceHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 16 },
   attendanceHeaderText: { flex: 1, paddingRight: 72 },
