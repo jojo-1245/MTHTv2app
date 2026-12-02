@@ -354,6 +354,7 @@
         "attendance_reward_prefix": "오늘 출석체크시 ",
         "attendance_reward_highlight": "+0.15 MTHT",
         "attendance_reward_suffix": " 지급!",
+        "attendance_banner_reward": "체크시 +{{amount}} MTHT",
         "attendance_bonus": "매일 출석 시 0.15 MTHT, 7일이면 약 1.05 MTHT!",
         "attendance_bonus_prefix": "매일 출석 시 ",
         "attendance_bonus_highlight": "0.15 MTHT × 7",
