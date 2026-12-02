@@ -1082,11 +1082,7 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
                     end={{ x: 1, y: 1 }}
                     style={v_d81136.attendanceHeroGradient}
                   >
-                    <Text style={v_d81136.attendanceHeroLabel}>
-                      {v_8d41d7('home.attendance_reward_prefix')}
-                      <Text style={v_d81136.attendanceHeroLabelAccent}>+{v_55087c} MTHT</Text>
-                      {v_8d41d7('home.attendance_reward_suffix')}
-                    </Text>
+                    <Text style={v_d81136.attendanceHeroTitle}>{v_8d41d7('home.daily_attendance_coins')}</Text>
                     <View style={v_d81136.attendanceHeroValueRow}>
                       <Text style={v_d81136.attendanceHeroValue}>{v_f2fb87}</Text>
                       <Text style={v_d81136.attendanceHeroGoal}>
@@ -1146,6 +1142,13 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
                   onPress={v_d0c5d7}
                   disabled={v_74891a || v_1f7868}
                 />
+                <Text style={v_d81136.attendanceBtnHint}>
+                  {v_8d41d7('home.attendance_reward_prefix')}
+                  <Text style={v_d81136.attendanceBtnHintAccent}>+{v_55087c} MTHT</Text>
+                  {v_8d41d7('home.attendance_reward_suffix')}
+                </Text>
+                {}
+                {false && (
                 <View style={v_d81136.attendanceBonusRow}>
                   <Coins size={14} color="#615FFF" />
                   <Text style={v_d81136.attendanceBonus}>
@@ -1154,6 +1157,7 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
                     {v_8d41d7('home.attendance_bonus_suffix')}
                   </Text>
                 </View>
+                )}
               </View>
             </View>
           </View>
@@ -1815,20 +1819,27 @@ const v_d81136 = v_472849.create({
     paddingHorizontal: 16,
     paddingRight: 96,
   },
-  attendanceHeroLabel: {
-    fontSize: 14,
-    fontFamily: v_843035.medium,
-    color: '#6B7280',
-    marginBottom: 4,
-  },
-  attendanceHeroLabelAccent: {
+  attendanceHeroTitle: {
+    fontSize: 16,
     fontFamily: v_843035.bold,
-    color: '#615FFF',
+    color: '#1F2937',
+    marginBottom: 6,
   },
   attendanceHeroValueRow: {
     flexDirection: 'row',
     alignItems: 'baseline',
     gap: 6,
+  },
+  attendanceBtnHint: {
+    textAlign: 'center',
+    fontSize: 13,
+    fontFamily: v_843035.regular,
+    color: '#6B7280',
+    marginBottom: 4,
+  },
+  attendanceBtnHintAccent: {
+    fontFamily: v_843035.bold,
+    color: '#615FFF',
   },
   attendanceHeroValue: {
     fontSize: 40,
