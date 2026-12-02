@@ -1166,22 +1166,9 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
                 </Text>
               </View>
               <View style={v_d81136.stepOpenDecor} pointerEvents="none">
-                <View style={v_d81136.stepOpenDecorGlow} />
-                <Footprints
-                  size={34}
-                  color="#7C3AED"
-                  style={v_d81136.stepOpenDecorPrintMain}
-                />
-                <Footprints
-                  size={22}
-                  color="#A78BFA"
-                  style={v_d81136.stepOpenDecorPrintMid}
-                />
-                <Footprints
-                  size={16}
-                  color="#C4B5FD"
-                  style={v_d81136.stepOpenDecorPrintSmall}
-                />
+                <Footprints size={28} color="#7C3AED" style={v_d81136.stepOpenDecorPrintA} />
+                <Footprints size={22} color="#8B5CF6" style={v_d81136.stepOpenDecorPrintB} />
+                <Footprints size={18} color="#A78BFA" style={v_d81136.stepOpenDecorPrintC} />
               </View>
             </View>
             {}
@@ -1847,39 +1834,31 @@ const v_d81136 = v_472849.create({
     color: '#9CA3AF',
   },
   stepOpenDecor: {
-    width: 88,
-    height: 64,
-    marginLeft: 8,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  stepOpenDecorGlow: {
-    position: 'absolute',
     width: 72,
-    height: 72,
-    borderRadius: 36,
-    backgroundColor: 'rgba(124, 58, 237, 0.08)',
+    height: 56,
+    marginLeft: 4,
+    position: 'relative',
   },
-  stepOpenDecorPrintMain: {
+  stepOpenDecorPrintA: {
     position: 'absolute',
-    right: 8,
-    top: 6,
+    left: 4,
+    top: 2,
+    opacity: 0.9,
+    transform: [{ rotate: '-22deg' }],
+  },
+  stepOpenDecorPrintB: {
+    position: 'absolute',
+    left: 28,
+    top: 14,
+    opacity: 0.75,
+    transform: [{ rotate: '8deg' }],
+  },
+  stepOpenDecorPrintC: {
+    position: 'absolute',
+    left: 46,
+    top: 30,
     opacity: 0.55,
-    transform: [{ rotate: '-18deg' }],
-  },
-  stepOpenDecorPrintMid: {
-    position: 'absolute',
-    right: 36,
-    bottom: 8,
-    opacity: 0.45,
-    transform: [{ rotate: '12deg' }],
-  },
-  stepOpenDecorPrintSmall: {
-    position: 'absolute',
-    right: 18,
-    bottom: 2,
-    opacity: 0.35,
-    transform: [{ rotate: '-8deg' }],
+    transform: [{ rotate: '-12deg' }],
   },
   stepOpenProgressTrack: {
     height: 6,
