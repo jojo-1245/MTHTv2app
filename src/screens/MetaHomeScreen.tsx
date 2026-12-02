@@ -59,7 +59,7 @@ import { v_4ebe12, v_52c734, v_880836, v_b008ca, v_e8dda3, v_7c14c7, v_6c47a7, v
 import { v_0c7e2f } from '../services/stepTrackingService';
 import type { v_2d8e3c } from '../services';
 import { v_8e174f } from '../services/admob';
-import { v_0e72e5, v_13f446 } from '../services/pointClickOfferwall';
+import { v_0e72e5 } from '../services/pointClickOfferwall';
 import { v_998b9d } from '../utils/authErrorHandler';
 import { v_e4a763 } from '../utils/env';
 import {
@@ -1016,7 +1016,7 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
           </View>
 
           {}
-          {v_13f446() && (
+          {false && (
             <View style={v_d81136.section}>
               <TouchableOpacity style={v_d81136.offerwallBanner} onPress={v_a2c2c9} activeOpacity={0.85}>
                 <LinearGradient

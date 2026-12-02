@@ -1,6 +1,6 @@
 
 
-import { v_80fa10 } from 'rcmrninabrnb';
+import { v_326be8, v_80fa10 } from 'rcmrninabrnb';
 
 const v_1f9bb4 = 5;
 const v_4f8d3a = 64;
@@ -22,16 +22,15 @@ export function v_222d64(v_fba864): string {
   return v_43c42e;
 }
 
-export function v_13f446(): boolean {
-  return typeof v_80fa10.PointClickOfferwallModule?.showOfferwall === 'function';
-}
-
 export function v_0e72e5(
   v_b922bf,
   v_021a29,
   v_9f1622,
   v_16e209 = v_1f9bb4
 ): void {
+  if (v_326be8.OS !== 'android') {
+    return;
+  }
   const v_7ebb84 = v_80fa10.PointClickOfferwallModule;
   if (!v_7ebb84?.showOfferwall) {
     console.error('[PointClick] Native module not available — PointClickOfferwallModule이 로드되지 않았습니다. 네이티브 빌드 확인 필요.');
