@@ -218,7 +218,7 @@ const v_9c75ed = [
   require('../../assets/images/product/yucod_03.png'),
 ];
 const v_def560 = require('../../assets/images/symbol_hint_brown.png');
-const v_60130c = require('../../assets/images/step_mascot_section_bg.jpg');
+const v_a7767f = require('../../assets/images/step_shoes_bg.jpg');
 
 const { width: v_0d9f50 } = v_700696.get('window');
 const v_66f2f8 = 12;
@@ -1140,7 +1140,7 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
           {}
           <View style={[v_d81136.section, v_d81136.stepOpenSection]}>
             <Image
-              source={v_60130c}
+              source={v_a7767f}
               style={v_d81136.stepOpenSectionBgImage}
               resizeMode="contain"
               pointerEvents="none"
