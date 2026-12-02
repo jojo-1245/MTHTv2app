@@ -31,6 +31,7 @@ import {
   v_7ebf51,
   v_4ce80f,
   v_56d16a,
+  v_5b105c,
   v_e4f0c5,
   v_3e7a50,
   v_c940dd,
@@ -598,6 +599,30 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
     }
   }, [v_092595, v_e882e2, v_8d41d7, v_9b57fc]);
 
+  const v_4fdc69 = v_de06a3(() => {
+    const v_c4180e = v_264467
+      ? v_8d41d7('home.step_notification_status_on')
+      : v_8d41d7('home.step_notification_status_off');
+    v_889fad(
+      v_8d41d7('home.step_notification_label'),
+      v_8d41d7('home.step_notification_more_desc', {
+        status: v_c4180e,
+        defaultValue: `알림창에 오늘 걸음 수를 표시합니다.\n현재: ${v_c4180e}`,
+      }),
+      [
+        {
+          text: v_264467
+            ? v_8d41d7('home.step_notification_turn_off', { defaultValue: '비활성화' })
+            : v_8d41d7('home.step_notification_turn_on', { defaultValue: '활성화' }),
+          onPress: () => {
+            void v_16fedc(!v_264467);
+          },
+        },
+        { text: v_8d41d7('common.cancel'), style: 'cancel' },
+      ],
+    );
+  }, [v_264467, v_16fedc, v_8d41d7]);
+
   const v_3e3188 = v_e662ae(0);
   v_c4deb2(() => { v_3e3188.current = v_dc679a; }, [v_dc679a]);
   const [v_b1361b, v_04f4d8] = v_5ab095<number[]>([]);
@@ -1116,19 +1141,20 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
             <View style={v_d81136.stepOpenHeader}>
               <Text style={[v_d81136.sectionTitle, v_d81136.stepOpenTitle]}>{v_8d41d7('home.today_steps')}</Text>
               {v_661d5c && (
-                <View style={v_d81136.stepOpenNotif}>
+                <TouchableOpacity
+                  style={v_d81136.stepOpenMoreBtn}
+                  onPress={v_4fdc69}
+                  disabled={v_092595}
+                  hitSlop={8}
+                  accessibilityRole="button"
+                  accessibilityLabel={v_8d41d7('home.step_notification_label')}
+                >
                   {v_092595 ? (
                     <ActivityIndicator size="small" color="#7C3AED" />
                   ) : (
-                    <Switch
-                      value={v_264467}
-                      onValueChange={v_16fedc}
-                      trackColor={{ false: '#E5E7EB', true: '#C4B5FD' }}
-                      thumbColor={v_264467 ? '#7C3AED' : '#F3F4F6'}
-                      accessibilityLabel={v_8d41d7('home.step_notification_label')}
-                    />
+                    <MoreHorizontal size={22} color="#6B7280" />
                   )}
-                </View>
+                </TouchableOpacity>
               )}
             </View>
             <View style={v_d81136.stepOpenValueRow}>
@@ -1138,6 +1164,7 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
                 <Text style={v_d81136.stepOpenGoalUnit}> {v_8d41d7('home.steps_unit')}</Text>
               </Text>
             </View>
+            {}
             <View style={v_d81136.stepOpenProgressTrack}>
               <View
                 style={[
@@ -1759,8 +1786,13 @@ const v_d81136 = v_472849.create({
   stepOpenTitle: {
     marginBottom: 0,
   },
-  stepOpenNotif: {
-    transform: [{ scale: 0.9 }],
+  stepOpenMoreBtn: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#F3F4F6',
   },
   stepOpenValueRow: {
     flexDirection: 'row',
