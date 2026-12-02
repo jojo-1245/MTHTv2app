@@ -1158,11 +1158,31 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
               )}
             </View>
             <View style={v_d81136.stepOpenValueRow}>
-              <Text style={v_d81136.stepOpenValue}>{v_dc679a.toLocaleString()}</Text>
-              <Text style={v_d81136.stepOpenGoal}>
-                / {v_c19e2d.toLocaleString()}
-                <Text style={v_d81136.stepOpenGoalUnit}> {v_8d41d7('home.steps_unit')}</Text>
-              </Text>
+              <View style={v_d81136.stepOpenValueTextCol}>
+                <Text style={v_d81136.stepOpenValue}>{v_dc679a.toLocaleString()}</Text>
+                <Text style={v_d81136.stepOpenGoal}>
+                  / {v_c19e2d.toLocaleString()}
+                  <Text style={v_d81136.stepOpenGoalUnit}> {v_8d41d7('home.steps_unit')}</Text>
+                </Text>
+              </View>
+              <View style={v_d81136.stepOpenDecor} pointerEvents="none">
+                <View style={v_d81136.stepOpenDecorGlow} />
+                <Footprints
+                  size={34}
+                  color="#7C3AED"
+                  style={v_d81136.stepOpenDecorPrintMain}
+                />
+                <Footprints
+                  size={22}
+                  color="#A78BFA"
+                  style={v_d81136.stepOpenDecorPrintMid}
+                />
+                <Footprints
+                  size={16}
+                  color="#C4B5FD"
+                  style={v_d81136.stepOpenDecorPrintSmall}
+                />
+              </View>
             </View>
             {}
             <View style={v_d81136.stepOpenProgressTrack}>
@@ -1796,9 +1816,18 @@ const v_d81136 = v_472849.create({
   },
   stepOpenValueRow: {
     flexDirection: 'row',
-    alignItems: 'baseline',
-    gap: 8,
+    alignItems: 'center',
+    justifyContent: 'space-between',
     marginBottom: 12,
+    minHeight: 64,
+  },
+  stepOpenValueTextCol: {
+    flex: 1,
+    minWidth: 0,
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    flexWrap: 'wrap',
+    gap: 8,
   },
   stepOpenValue: {
     fontSize: 44,
@@ -1816,6 +1845,41 @@ const v_d81136 = v_472849.create({
     fontSize: 13,
     fontFamily: v_843035.regular,
     color: '#9CA3AF',
+  },
+  stepOpenDecor: {
+    width: 88,
+    height: 64,
+    marginLeft: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  stepOpenDecorGlow: {
+    position: 'absolute',
+    width: 72,
+    height: 72,
+    borderRadius: 36,
+    backgroundColor: 'rgba(124, 58, 237, 0.08)',
+  },
+  stepOpenDecorPrintMain: {
+    position: 'absolute',
+    right: 8,
+    top: 6,
+    opacity: 0.55,
+    transform: [{ rotate: '-18deg' }],
+  },
+  stepOpenDecorPrintMid: {
+    position: 'absolute',
+    right: 36,
+    bottom: 8,
+    opacity: 0.45,
+    transform: [{ rotate: '12deg' }],
+  },
+  stepOpenDecorPrintSmall: {
+    position: 'absolute',
+    right: 18,
+    bottom: 2,
+    opacity: 0.35,
+    transform: [{ rotate: '-8deg' }],
   },
   stepOpenProgressTrack: {
     height: 6,
