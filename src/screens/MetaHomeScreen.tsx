@@ -219,6 +219,7 @@ const v_9c75ed = [
 ];
 const v_def560 = require('../../assets/images/symbol_hint_brown.png');
 const v_a7767f = require('../../assets/images/step_shoes_bg.jpg');
+const v_cf375b = require('../../assets/images/attendance_stamp.png');
 
 const { width: v_0d9f50 } = v_700696.get('window');
 const v_66f2f8 = 12;
@@ -1077,6 +1078,24 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
                       {v_8d41d7('home.attendance_reward_suffix')}
                     </Text>
                   </View>
+                  {}
+                  <View
+                    style={[
+                      v_d81136.attendanceStampWrap,
+                      v_74891a && v_d81136.attendanceStampWrapDone,
+                    ]}
+                    pointerEvents="none"
+                  >
+                    <Image
+                      source={v_cf375b}
+                      style={[
+                        v_d81136.attendanceStampImage,
+                        v_74891a && v_d81136.attendanceStampImageDone,
+                      ]}
+                      resizeMode="contain"
+                    />
+                  </View>
+                  {false && (
                   <View style={v_d81136.calendarIcon}>
                     <TouchableOpacity
                       onPress={v_357e61}
@@ -1092,6 +1111,7 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
                       )}
                     </TouchableOpacity>
                   </View>
+                  )}
                 </View>
                 <View style={v_d81136.weekStatus}>
                   <Text style={v_d81136.weekLabel}>{v_8d41d7('home.week_attendance_status')}</Text>
@@ -1777,6 +1797,25 @@ const v_d81136 = v_472849.create({
   attendanceSub: { fontSize: 14, fontFamily: v_843035.regular, color: v_1bfbd0.text },
   attendanceSubHighlight: { fontFamily: v_843035.bold, color: '#615FFF' },
   calendarIcon: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#E0E7FF', alignItems: 'center', justifyContent: 'center' },
+  attendanceStampWrap: {
+    width: 56,
+    height: 56,
+    marginLeft: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+    opacity: 0.72,
+  },
+  attendanceStampWrapDone: {
+    opacity: 1,
+  },
+  attendanceStampImage: {
+    width: 52,
+    height: 52,
+    transform: [{ rotate: '-8deg' }],
+  },
+  attendanceStampImageDone: {
+    transform: [{ rotate: '-14deg' }, { scale: 1.06 }],
+  },
   weekStatus: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 12 },
   weekLabel: { fontSize: 13, fontFamily: v_843035.regular, color: '#6B7280' },
   weekDays: { fontSize: 13, fontFamily: v_843035.semibold, color: '#615FFF' },
