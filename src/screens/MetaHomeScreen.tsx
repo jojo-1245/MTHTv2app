@@ -218,6 +218,7 @@ const v_9c75ed = [
   require('../../assets/images/product/yucod_03.png'),
 ];
 const v_def560 = require('../../assets/images/symbol_hint_brown.png');
+const v_7f4ebd = require('../../assets/images/step_mascot_hinty.jpg');
 
 const { width: v_0d9f50 } = v_700696.get('window');
 const v_66f2f8 = 12;
@@ -1166,9 +1167,7 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
                 </Text>
               </View>
               <View style={v_d81136.stepOpenDecor} pointerEvents="none">
-                <Footprints size={28} color="#7C3AED" style={v_d81136.stepOpenDecorPrintA} />
-                <Footprints size={22} color="#8B5CF6" style={v_d81136.stepOpenDecorPrintB} />
-                <Footprints size={18} color="#A78BFA" style={v_d81136.stepOpenDecorPrintC} />
+                <Image source={v_7f4ebd} style={v_d81136.stepOpenDecorImage} resizeMode="contain" />
               </View>
             </View>
             {}
@@ -1834,31 +1833,15 @@ const v_d81136 = v_472849.create({
     color: '#9CA3AF',
   },
   stepOpenDecor: {
-    width: 72,
-    height: 56,
+    width: 84,
+    height: 72,
     marginLeft: 4,
-    position: 'relative',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  stepOpenDecorPrintA: {
-    position: 'absolute',
-    left: 4,
-    top: 2,
-    opacity: 0.9,
-    transform: [{ rotate: '-22deg' }],
-  },
-  stepOpenDecorPrintB: {
-    position: 'absolute',
-    left: 28,
-    top: 14,
-    opacity: 0.75,
-    transform: [{ rotate: '8deg' }],
-  },
-  stepOpenDecorPrintC: {
-    position: 'absolute',
-    left: 46,
-    top: 30,
-    opacity: 0.55,
-    transform: [{ rotate: '-12deg' }],
+  stepOpenDecorImage: {
+    width: 84,
+    height: 72,
   },
   stepOpenProgressTrack: {
     height: 6,
