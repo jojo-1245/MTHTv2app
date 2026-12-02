@@ -1061,9 +1061,18 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
           </View>
 
           {}
-          <View style={v_d81136.section}>
+          <View style={[v_d81136.section, v_d81136.attendanceSection]}>
             <Text style={v_d81136.sectionTitle}>{v_8d41d7('home.attendance_check')}</Text>
-            <View style={v_d81136.attendanceCardWrapper}>
+            <Image
+              source={v_cf375b}
+              style={[
+                v_d81136.attendanceStampFloat,
+                v_74891a && v_d81136.attendanceStampFloatDone,
+              ]}
+              resizeMode="contain"
+              pointerEvents="none"
+            />
+            <View style={[v_d81136.attendanceCardWrapper, v_d81136.attendanceCardWrapperWithStamp]}>
               <View style={v_d81136.attendanceCard}>
                 <View style={v_d81136.attendanceHeader}>
                   <View style={v_d81136.attendanceHeaderText}>
@@ -1079,22 +1088,6 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
                     </Text>
                   </View>
                   {}
-                  <View
-                    style={[
-                      v_d81136.attendanceStampWrap,
-                      v_74891a && v_d81136.attendanceStampWrapDone,
-                    ]}
-                    pointerEvents="none"
-                  >
-                    <Image
-                      source={v_cf375b}
-                      style={[
-                        v_d81136.attendanceStampImage,
-                        v_74891a && v_d81136.attendanceStampImageDone,
-                      ]}
-                      resizeMode="contain"
-                    />
-                  </View>
                   {false && (
                   <View style={v_d81136.calendarIcon}>
                     <TouchableOpacity
@@ -1790,31 +1783,35 @@ const v_d81136 = v_472849.create({
     marginTop: 2,
   },
   attendanceCardWrapper: { overflow: 'hidden', borderRadius: 14, borderWidth: 1.108, borderColor: "#efefef", shadowColor: '#cccccc', shadowOffset: { width: 0, height: 10 }, shadowOpacity: 0.1, shadowRadius: 15, elevation: 6, backgroundColor: '#ffffff' },
+  attendanceCardWrapperWithStamp: {
+    marginTop: 2,
+    zIndex: 1,
+  },
   attendanceCard: { padding: v_9b1a04.large, overflow: 'hidden', borderRadius: 14 },
   attendanceHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 16 },
-  attendanceHeaderText: { flex: 1 },
+  attendanceHeaderText: { flex: 1, paddingRight: 72 },
   attendanceMain: { fontSize: 17, fontFamily: v_843035.bold, color: v_1bfbd0.text, marginBottom: 4 },
   attendanceSub: { fontSize: 14, fontFamily: v_843035.regular, color: v_1bfbd0.text },
   attendanceSubHighlight: { fontFamily: v_843035.bold, color: '#615FFF' },
   calendarIcon: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#E0E7FF', alignItems: 'center', justifyContent: 'center' },
-  attendanceStampWrap: {
-    width: 56,
-    height: 56,
-    marginLeft: 8,
-    alignItems: 'center',
-    justifyContent: 'center',
-    opacity: 0.72,
+  attendanceSection: {
+    position: 'relative',
+    overflow: 'visible',
   },
-  attendanceStampWrapDone: {
+  attendanceStampFloat: {
+    position: 'absolute',
+    right: 2,
+    top: 18,
+    width: 108,
+    height: 108,
+    zIndex: 3,
+    elevation: 8,
+    opacity: 0.92,
+    transform: [{ rotate: '-14deg' }],
+  },
+  attendanceStampFloatDone: {
     opacity: 1,
-  },
-  attendanceStampImage: {
-    width: 52,
-    height: 52,
-    transform: [{ rotate: '-8deg' }],
-  },
-  attendanceStampImageDone: {
-    transform: [{ rotate: '-14deg' }, { scale: 1.06 }],
+    transform: [{ rotate: '-18deg' }, { scale: 1.05 }],
   },
   weekStatus: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 12 },
   weekLabel: { fontSize: 13, fontFamily: v_843035.regular, color: '#6B7280' },
