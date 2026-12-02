@@ -1187,10 +1187,15 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
               contentContainerStyle={v_d81136.stepOpenMilestones}
             >
               {v_81d478.map((v_c5110a, v_a56041) => {
-                const v_fa25a3 = v_dc679a >= v_c5110a;
-                const v_ddef54 = v_b1361b.includes(v_a56041);
-                const v_26dce6 = v_fa25a3 && !v_ddef54 && !v_cd6f97;
+
+                const v_26e260 = true;
+                const v_fa25a3 = v_26e260 ? v_a56041 <= 1 : v_dc679a >= v_c5110a;
+                const v_ddef54 = v_26e260 ? v_a56041 === 0 : v_b1361b.includes(v_a56041);
+                const v_26dce6 = v_26e260
+                  ? v_a56041 === 1
+                  : (v_fa25a3 && !v_ddef54 && !v_cd6f97);
                 const v_e0ed2f = !v_fa25a3;
+                const v_3ba53f = v_0e0399 ?? 0.015;
                 return (
                   <View key={v_c5110a} style={v_d81136.stepOpenMilestone}>
                     <View
@@ -1201,16 +1206,19 @@ const MetaHomeScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d }) => {
                         v_e0ed2f && v_d81136.stepOpenCoinInactive,
                       ]}
                     >
-                      <Coins size={16} color={v_26dce6 ? '#FFFFFF' : v_ddef54 ? '#7C3AED' : '#9CA3AF'} />
+                      {}
+                      <Coins
+                        size={18}
+                        color={v_26dce6 ? '#FACC15' : v_ddef54 ? '#D97706' : '#9CA3AF'}
+                        fill={v_26dce6 ? '#FACC15' : v_ddef54 ? '#F59E0B' : 'none'}
+                      />
                     </View>
                     <Text style={v_d81136.stepOpenMilestoneSteps} numberOfLines={1}>
                       {v_c5110a.toLocaleString()}
                     </Text>
-                    {v_0e0399 != null && (
-                      <Text style={v_d81136.stepOpenMilestoneReward} numberOfLines={1}>
-                        +{v_0e0399}M
-                      </Text>
-                    )}
+                    <Text style={v_d81136.stepOpenMilestoneReward} numberOfLines={1}>
+                      +{v_3ba53f}M
+                    </Text>
                     <TouchableOpacity
                       style={[
                         v_d81136.stepOpenClaimBtn,
@@ -1876,10 +1884,10 @@ const v_d81136 = v_472849.create({
     marginBottom: 6,
   },
   stepOpenCoinActive: {
-    backgroundColor: '#7C3AED',
+    backgroundColor: '#5B21B6',
   },
   stepOpenCoinClaimed: {
-    backgroundColor: '#EDE9FE',
+    backgroundColor: '#FEF3C7',
   },
   stepOpenCoinInactive: {
     backgroundColor: '#F3F4F6',
