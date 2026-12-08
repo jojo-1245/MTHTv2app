@@ -1,4 +1,4 @@
-import { v_dff48a } from '../aiTextFormat';
+import { v_410d4d, v_dff48a } from '../aiTextFormat';
 
 describe('stripLatexMarkup', () => {
   it('인라인 수식 델리미터를 벗기고 이스케이프한 퍼센트를 복원한다', () => {
@@ -35,5 +35,30 @@ describe('stripLatexMarkup', () => {
   it('제목 표시와 굵은 글자 표시를 벗긴다', () => {
     expect(v_dff48a('### 맥파 신호(Vital Signs):')).toBe('맥파 신호(Vital Signs):');
     expect(v_dff48a('상태는 **정상**입니다.')).toBe('상태는 정상입니다.');
+  });
+});
+
+describe('splitHintyEmphasis', () => {
+  it('별표를 떼고 일반 강조와 주의 구간을 나눈다', () => {
+    expect(v_410d4d('상태는 **정상**입니다. **주의**하세요.')).toEqual([
+      { text: '상태는 ', kind: 'plain' },
+      { text: '정상', kind: 'emphasis' },
+      { text: '입니다. ', kind: 'plain' },
+      { text: '주의', kind: 'caution' },
+      { text: '하세요.', kind: 'plain' },
+    ]);
+  });
+
+  it('주의·금기·경고가 들어 있는 굵은 문구는 주의로 본다', () => {
+    expect(v_410d4d('**같이 쓰면 주의할 약**')).toEqual([
+      { text: '같이 쓰면 주의할 약', kind: 'caution' },
+    ]);
+    expect(v_410d4d('**병용금기**')).toEqual([{ text: '병용금기', kind: 'caution' }]);
+  });
+
+  it('닫히지 않은 별표는 화면에 남기지 않는다', () => {
+    expect(v_410d4d('정리합니다. **주의')).toEqual([
+      { text: '정리합니다. 주의', kind: 'plain' },
+    ]);
   });
 });

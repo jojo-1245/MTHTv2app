@@ -38,6 +38,7 @@ import { v_2d6571 } from '../../utils/consentStore';
 import { v_edced5, v_011245, v_fd771c } from '../../utils/chatRecordScope';
 import v_e209a2 from '../../components/DataConsentModal';
 import { v_9d6425 } from '../health/vitalSignStatus';
+import v_34987a from './HintyMessageText';
 import { v_19dbdf } from '../../hooks/useSystemConfig';
 import { v_f5ba54 } from '../../services/skinAnalysis';
 import v_e84827 from 'bkjbgtcoyuizqwgwtnaxmfkyvlqwevapsqmanbsnv';
@@ -975,10 +976,10 @@ const ChatScreen: v_a3453e.FC<Props> = ({ navigation: v_c65f5d, route: v_c7daf6 
               {v_a8cd21.isLoading ? (
                 <View style={v_d81136.loadingBubble}>
                   <ActivityIndicator size="small" color="#615FFF" />
-                  <Text style={v_d81136.aiBubbleText}>{v_a8cd21.text}</Text>
+                  {v_a8cd21.text ? <HintyMessageText text={v_a8cd21.text} style={v_d81136.aiBubbleText} /> : null}
                 </View>
               ) : v_a8cd21.text ? (
-                <Text style={v_d81136.aiBubbleText}>{v_a8cd21.text}</Text>
+                <HintyMessageText text={v_a8cd21.text} style={v_d81136.aiBubbleText} />
               ) : null}
               {v_326be8.OS === 'ios' && !v_a8cd21.isLoading && v_a8cd21.text ? (
                 <Text style={v_d81136.aiDisclaimerFooter}>{v_8d41d7('chat.ai_msg_footer_ios')}</Text>
